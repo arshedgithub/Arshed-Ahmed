@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Arshed Ahmed | Full-Stack Software Engineer in the UAE",
-    "description": "Full-stack software engineer in the UAE, available now for roles in Dubai, Abu Dhabi and Ajman. I build SaaS, Stripe payments and AI products with Next.js.",
-    "ogImageAlt": "Arshed Ahmed, full-stack software engineer in the UAE",
+    "title": "Arshed Ahmed | Full-Stack Engineer: SaaS, Payments & AI",
+    "description": "Full-stack engineer in Abu Dhabi, available now. I build and ship SaaS, secure payment systems and AI products. My Stripe billing supports 200+ transactions.",
+    "ogImageAlt": "Arshed Ahmed, full-stack engineer who builds payments and AI products",
     "profileName": "Arshed Ahmed | Full-Stack Software Engineer"
   },
   "common": {
@@ -10,28 +10,32 @@
     "firstName": "Arshed",
     "lastName": "Ahmed",
     "jobTitle": "Full-Stack Software Engineer",
-    "positioning": "Full-stack engineer building SaaS, payments and AI products with Next.js, TypeScript and Node.js.",
-    "status": "Available immediately · UAE",
-    "locationLine": "Based in the UAE · Open to roles in Dubai, Abu Dhabi and Ajman",
+    "positioning": "Full-stack engineer who builds and ships SaaS, secure payment systems and AI-powered products.",
+    "status": "Available immediately · Abu Dhabi, UAE",
+    "locationLine": "{location} · open to roles across the UAE",
     "skipToContent": "Skip to content",
     "logoHome": "{name}, home",
-    "toggleThemeLabel": "Toggle light and dark theme",
-    "toggleThemeTitle": "Toggle theme",
-    "copied": "Copied to clipboard",
+    "toggleThemeLabel": "Switch between light and dark theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Select the address instead.",
     "downloadCv": "Download CV",
+    "downloadCvEnglish": "Download CV",
     "cvShort": "CV",
     "cvShortSuffix": " (download PDF)",
+    "cvShortSuffixEnglish": " (download PDF)",
     "externalLabel": "{label} (opens in a new tab)",
     "emailLabel": "{label} ({email})",
     "channels": {
       "email": "Email",
       "whatsapp": "WhatsApp",
       "linkedin": "LinkedIn",
-      "github": "GitHub"
+      "github": "GitHub",
+      "cv": "CV"
     }
   },
   "nav": {
-    "home": "Home",
     "work": "Work",
     "experience": "Experience",
     "skills": "Skills",
@@ -39,115 +43,363 @@
     "contact": "Contact",
     "primaryAria": "Primary",
     "footerAria": "Footer",
-    "mobileAria": "Mobile",
-    "sectionsAria": "Sections",
+    "mobileAria": "Site",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchLabel": "العربية",
-    "switchName": "العربية"
+    "menuTitle": "Menu",
+    "appearance": "Appearance",
+    "switchAria": "Read this page in Arabic",
+    "backToTop": "Back to top"
+  },
+  "localeHint": {
+    "text": "This page is also available in English.",
+    "action": "Switch to English",
+    "dismiss": "Dismiss"
   },
   "hero": {
-    "imageAlt": "Arshed Ahmed, full-stack software engineer, in a sage suit jacket and white shirt",
-    "coreStackAria": "Core stack",
-    "viewWork": "View work"
+    "imageAlt": "Arshed Ahmed in a sage suit jacket and white shirt",
+    "headline": "I build and ship SaaS, secure payment systems and AI‑powered products.",
+    "lede": "Full-stack software engineer, 4+ years building software. I turn product requirements into production-ready applications, across backend architecture, web interfaces, payment integrations, AI features and deployment.",
+    "proofLabel": "Proven delivery",
+    "proof": "Built secure Stripe billing at Softsora (subscriptions, proration, webhooks, refunds) supporting 200+ transactions across 10+ products.",
+    "factsAria": "Availability",
+    "openTo": "Open to full-time or contract roles across the UAE",
+    "viewWork": "Explore my work",
+    "contactAria": "Contact links"
   },
-  "stats": {
+  "proof": {
     "aria": "Highlights",
-    "years": "Years experience",
-    "saas": "SaaS products",
-    "stripe": "Billing in production",
-    "solo": "Products launched solo"
+    "transactions": "Stripe transactions processed across 10+ products",
+    "mentored": "Final-year projects mentored through code review",
+    "years": "Years building software, 2 of them full-time at Softsora",
+    "solo": "Products built solo: a live POS/ERP and a marketplace in development"
   },
   "work": {
-    "eyebrow": "Selected work",
-    "title": "Products I have built and shipped",
-    "description": "Featured projects across marketplaces, payments and AI.",
-    "tagsAria": "Tags",
+    "kicker": "Selected work",
+    "title": "Five projects, and where each one stands",
+    "description": "Two products of my own and three built at Softsora or on my own time. Green means live with real users.",
     "readCaseStudy": "Read case study",
-    "badges": {
-      "live": "Live",
-      "soloBuilt": "Solo-built"
-    }
+    "linkLabels": {
+      "live": "Live site",
+      "preview": "Pre-launch preview",
+      "demo": "Watch demo",
+      "staging": "Try demo (staging)",
+      "github": "View code"
+    },
+    "proofAria": "What's in the build",
+    "roleAria": "Role",
+    "stackAria": "Stack"
+  },
+  "status": {
+    "aria": "Status",
+    "live": "Live",
+    "in-development": "In development",
+    "private-client": "Client work · private",
+    "ecosystem": "SLMarket ecosystem",
+    "flow": "Flow (POS/ERP)",
+    "marketplace": "Marketplace"
   },
   "projects": {
     "slmarket": {
       "title": "SLMarket",
-      "titleAccent": "Ecosystem",
-      "subtitle": "Marketplace + SLMarket Flow POS/ERP",
-      "summary": "A multilingual marketplace connecting buyers and sellers across Sri Lanka, plus SLMarket Flow, a real-time POS with ERP features. Designed, built and launched solo.",
-      "seoTitle": "SLMarket: Marketplace and POS/ERP Built Solo",
-      "seoDescription": "How Arshed Ahmed designed, built and launched SLMarket solo: a multilingual Sri Lankan marketplace on Next.js and SLMarket Flow, a real-time Laravel POS/ERP.",
-      "outcome": "Two products designed, built and launched solo: a marketplace and a real-time POS/ERP.",
-      "tag": "E-commerce",
-      "role": "Solo: product, architecture, full-stack development and deployment",
-      "coverAlt": "SLMarket marketplace home page with product listings",
+      "titleAccent": "Flow",
+      "subtitle": "A real-time POS with ERP features, live with real users",
+      "summary": "My own product, built alone: a real-time point-of-sale system with ERP features that extends the seller workflow into daily operations. It is live with real users.",
+      "seoTitle": "SLMarket Flow: a Live POS/ERP Built Solo",
+      "seoDescription": "How Arshed Ahmed built SLMarket Flow alone: a real-time point-of-sale system with ERP features on Laravel, Vue and Inertia.js, live with real users.",
+      "outcome": "Designed, built and shipped alone; live with real users.",
+      "metric": "",
+      "tag": "Retail · POS/ERP",
+      "role": "Founder and sole engineer: product, architecture, full-stack development, CI/CD and deployment",
+      "roleShort": "Solo founder & engineer",
+      "proof": {
+        "rbac": "Role-based access",
+        "orders": "End-to-end order workflows",
+        "ci": "CI/CD on GitHub Actions"
+      },
+      "links": {
+        "flow": "flow.slmarket.lk"
+      },
+      "coverAlt": "SLMarket Flow point-of-sale screen",
       "screenshotAlts": {
-        "marketplace-home": "SLMarket marketplace home page with categories and product listings",
-        "flow-pos": "SLMarket Flow point-of-sale screen with a cart and product grid",
-        "marketplace-mobile": "SLMarket marketplace on a phone"
+        "flow-pos": "SLMarket Flow point-of-sale screen with a cart and product grid"
       },
       "stackLabels": {
-        "marketplace": "Marketplace",
-        "flow": "SLMarket Flow (POS/ERP)"
+        "flow": "SLMarket Flow"
+      },
+      "case": {
+        "problem": "Shops in Sri Lanka needed one simple system for the shop floor: taking sales, tracking stock and keeping records, without stitching separate tools together.",
+        "context": [
+          "SLMarket Flow is the back-office half of the SLMarket ecosystem: a real-time POS with ERP features that shop staff use while they sell. It is live with real users. The other half, the slmarket.lk marketplace, is in development.",
+          "I own it end to end: product scope, data model, frontend, backend, tests, CI/CD and hosting."
+        ],
+        "architecture": "A Laravel, Vue.js and Inertia.js application on MySQL, deployed on cPanel and released through GitHub Actions. Shop staff and sellers sign in with roles that decide what each of them can see and change.",
+        "decisions": [
+          {
+            "title": "Laravel and Inertia.js for a back-office tool",
+            "why": "Flow is a signed-in tool full of forms and tables, so Laravel with Inertia.js and Vue makes CRUD screens fast to build without a separate API layer.",
+            "tradeoff": "A different stack from the marketplace, so two codebases to maintain alone."
+          },
+          {
+            "title": "Roles from day one",
+            "why": "Owners, staff and sellers need different permissions, so role-based authorisation sits under every screen and order workflow.",
+            "tradeoff": "More setup before the first feature, in exchange for not retrofitting permissions later."
+          },
+          {
+            "title": "Automated releases",
+            "why": "As the only engineer, GitHub Actions CI/CD is the safety net before code reaches a live shop.",
+            "tradeoff": "Pipeline upkeep on top of feature work."
+          }
+        ],
+        "challenges": [
+          "Running a live POS alone: every feature, fix and deploy goes through one person, so automation carries the review load.",
+          "Order workflows that hold up for owners, staff and sellers with different permissions."
+        ],
+        "differently": "TODO_DIFFERENTLY"
       },
       "architecture": {
-        "rows": { "users": "Users", "apps": "Apps", "data": "Data", "delivery": "Delivery" },
+        "rows": {
+          "users": "Users",
+          "app": "App",
+          "data": "Data",
+          "delivery": "Delivery"
+        },
         "nodes": {
-          "buyers": { "title": "Buyers", "sub": "Web, multilingual" },
-          "sellers": { "title": "Sellers", "sub": "Web" },
-          "staff": { "title": "Shop staff", "sub": "POS" },
-          "market": { "title": "Marketplace", "sub": "Next.js · TypeScript" },
-          "flow": { "title": "SLMarket Flow", "sub": "Laravel · Vue · Inertia" },
-          "pg": { "title": "PostgreSQL", "sub": "Prisma" },
-          "redis": { "title": "Redis", "sub": "Cache" },
-          "cdn": { "title": "Cloudinary", "sub": "Media" },
-          "mysql": { "title": "MySQL", "sub": "POS data" },
-          "vercel": { "title": "Vercel", "sub": "GitHub Actions" },
-          "cpanel": { "title": "cPanel", "sub": "GitHub Actions" }
-        }
+          "staff": {
+            "title": "Shop staff",
+            "sub": "POS"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "sub": "Back office"
+          },
+          "flow": {
+            "title": "SLMarket Flow",
+            "sub": "Laravel · Vue · Inertia"
+          },
+          "mysql": {
+            "title": "MySQL",
+            "sub": "Sales and stock"
+          },
+          "cpanel": {
+            "title": "cPanel",
+            "sub": "GitHub Actions"
+          }
+        },
+        "alt": "SLMarket Flow architecture. Shop staff and sellers use SLMarket Flow, a Laravel, Vue and Inertia.js app that stores sales and stock data in MySQL. It is deployed on cPanel and released through GitHub Actions."
       }
     },
     "ai-business-support-saas": {
       "title": "AI Business Support",
       "titleAccent": "SaaS",
-      "subtitle": "Stripe payments layer and live payments dashboard",
-      "summary": "A production SaaS platform of AI chatbots that guide businesses on grants and funding. I owned the Stripe payments layer end-to-end and built a real-time payments dashboard.",
+      "subtitle": "The Stripe payments layer and a real-time payments dashboard",
+      "summary": "A production SaaS of AI chatbots that guide businesses on grants and funding, built at Softsora. I owned the Stripe payments layer end to end and built a real-time payments dashboard for the team.",
       "seoTitle": "Stripe Payments for an AI Business SaaS",
-      "seoDescription": "Arshed Ahmed owned the Stripe payments layer of a production AI SaaS that guides businesses on grants and funding, and built a real-time payments dashboard.",
-      "outcome": "Owned the Stripe payments layer end-to-end and built a real-time payments dashboard.",
+      "seoDescription": "Arshed Ahmed owned the Stripe payments layer of a production AI SaaS that guides businesses on grants and funding, plus its real-time payments dashboard.",
+      "outcome": "Owned the Stripe payments layer end to end, plus a real-time payments dashboard.",
+      "metric": "Part of the Stripe billing that processed 200+ transactions across 10+ Softsora products.",
       "tag": "SaaS · Payments",
       "role": "Full-stack engineer; owner of the Stripe payments layer",
+      "proof": {
+        "webhooks": "Stripe webhooks",
+        "proration": "Proration and refunds",
+        "tests": "Jest unit and integration tests",
+        "dashboard": "Real-time payments dashboard"
+      },
+      "links": {},
       "coverAlt": "AI Business Support SaaS payments dashboard",
       "screenshotAlts": {
-        "payments-dashboard": "Real-time Stripe payments dashboard with transaction list",
+        "payments-dashboard": "Real-time Stripe payments dashboard with a transaction list",
         "chatbot": "AI chatbot conversation guiding a business on grants and funding"
       },
       "stackLabels": {
         "platform": "Platform"
       },
+      "case": {
+        "problem": "To run as a SaaS, the platform needed reliable billing: one-time payments, subscriptions, plan changes with fair proration, and refunds. The team also needed to see payments as they happened, without digging through the Stripe dashboard.",
+        "context": [
+          "The platform guides businesses on grants and funding through several AI chatbots. I worked across the Express.js backend and the Next.js frontend and owned billing from checkout to refunds.",
+          "Screens from this project are company work, so this page uses a redrawn schematic instead of real screenshots."
+        ],
+        "architecture": "The Next.js frontend talks to an Express.js API that holds the payment and business logic. The API calls the AI chatbot workflows, creates and updates Stripe objects, and receives Stripe webhooks that keep payment records in sync.",
+        "decisions": [
+          {
+            "title": "Webhooks as the source of truth",
+            "why": "Subscription and payment state is updated from Stripe webhook events, never from what the browser reports.",
+            "tradeoff": "Handlers must cope with events that arrive late, twice or out of order."
+          },
+          {
+            "title": "Stripe's proration instead of custom maths",
+            "why": "Plan changes use Stripe's automated proration, so charges stay correct without manual adjustments.",
+            "tradeoff": "Billing rules follow Stripe's model, so unusual pricing has to fit its API."
+          },
+          {
+            "title": "Tests around money",
+            "why": "Jest unit and integration tests cover the payment and API logic, where a regression costs real money.",
+            "tradeoff": "Mocked Stripe responses can drift from the real API over time."
+          }
+        ],
+        "challenges": [
+          "Keeping one payments flow for one-time charges, subscriptions and refunds instead of three separate paths.",
+          "Giving the team live payment visibility without handing everyone access to the Stripe dashboard."
+        ],
+        "differently": "TODO_DIFFERENTLY"
+      },
       "architecture": {
-        "rows": { "users": "Users", "frontend": "Frontend", "backend": "Backend", "services": "Services" },
+        "rows": {
+          "users": "Users",
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "services": "Services"
+        },
         "nodes": {
-          "biz": { "title": "Businesses", "sub": "Chat + billing" },
-          "team": { "title": "Internal team", "sub": "Dashboard" },
-          "web": { "title": "Next.js app", "sub": "TypeScript" },
-          "api": { "title": "Express.js API", "sub": "Payments + business logic" },
-          "ai": { "title": "AI chatbots", "sub": "LLM workflows" },
-          "stripe": { "title": "Stripe", "sub": "Billing + webhooks" },
-          "db": { "title": "Database", "sub": "Payment records" }
-        }
+          "biz": {
+            "title": "Businesses",
+            "sub": "Chat and billing"
+          },
+          "team": {
+            "title": "Internal team",
+            "sub": "Dashboard"
+          },
+          "web": {
+            "title": "Next.js app",
+            "sub": "TypeScript"
+          },
+          "api": {
+            "title": "Express.js API",
+            "sub": "Payments and logic"
+          },
+          "ai": {
+            "title": "AI chatbots",
+            "sub": "LLM workflows"
+          },
+          "stripe": {
+            "title": "Stripe",
+            "sub": "Billing, webhooks"
+          },
+          "db": {
+            "title": "Database",
+            "sub": "Payment records"
+          }
+        },
+        "alt": "AI Business Support SaaS architecture. Businesses and the internal team use a Next.js app that calls an Express.js API. The API runs the AI chatbot workflows, handles billing and webhooks with Stripe, and stores payment records in a database."
+      },
+      "roleShort": "Stripe payments owner"
+    },
+    "rag-chatbots-whatsapp-ai-agent": {
+      "title": "RAG Chatbots",
+      "titleAccent": "& WhatsApp AI Agent",
+      "subtitle": "Retrieval-augmented chatbots for a leading oven brand, and an LLM-powered WhatsApp agent",
+      "summary": "Built at Softsora: RAG chatbots that guide a leading oven brand's customers through appliance usage and recipes, using Qdrant vector retrieval and custom Next.js interfaces, plus an LLM-powered WhatsApp agent that automates customer conversations.",
+      "seoTitle": "RAG Chatbots and a WhatsApp AI Agent",
+      "seoDescription": "Arshed Ahmed built RAG chatbots with Qdrant vector retrieval for a leading oven brand, and an LLM-powered WhatsApp AI agent with Python and Twilio.",
+      "outcome": "RAG chatbots answering from the brand's own content, and a WhatsApp agent that automates customer conversations.",
+      "metric": "TODO_METRIC (e.g. conversations handled or questions answered)",
+      "tag": "AI · RAG",
+      "role": "Developer at Softsora: built the RAG chatbots and their Next.js interfaces, and built and deployed the WhatsApp agent",
+      "roleShort": "Developer · Softsora",
+      "proof": {
+        "qdrant": "Qdrant vector retrieval",
+        "whatsapp": "WhatsApp agent via Twilio",
+        "deployed": "Deployed to production"
+      },
+      "links": {},
+      "coverAlt": "Diagram of the RAG pipeline",
+      "screenshotAlts": {
+        "rag-chat": "RAG chatbot answering an appliance question in the Next.js interface",
+        "whatsapp-chat": "WhatsApp conversation in which the agent answers a customer"
+      },
+      "stackLabels": {
+        "ai": "AI and retrieval",
+        "channels": "Channels"
+      },
+      "case": {
+        "problem": "A leading oven brand wanted customers to get accurate answers about using their appliances and about recipes, and customer conversations on WhatsApp needed answering without a person on every message.",
+        "context": [
+          "Two pieces of conversational AI built at Softsora. The RAG chatbots answer from the brand's own material instead of the model's general knowledge. The WhatsApp agent handles customer conversations in an app customers already use.",
+          "Both are company and client work, so this page uses original diagrams instead of screenshots."
+        ],
+        "architecture": "The brand's content is embedded and stored in Qdrant. For each question, a DIFY.ai workflow retrieves the most relevant passages and an LLM (OpenAI or Groq) writes the answer, shown in a custom Next.js interface. On WhatsApp, Twilio forwards each message to a Python service, which calls an LLM API and sends the reply back through Twilio.",
+        "decisions": [
+          {
+            "title": "Retrieval instead of a bigger prompt",
+            "why": "Answers are grounded in the brand's own content, retrieved from Qdrant per question, and updating the knowledge means re-indexing, not retraining.",
+            "tradeoff": "Answer quality depends on how the content is chunked and retrieved."
+          },
+          {
+            "title": "DIFY.ai for the chatbot workflows",
+            "why": "A workflow platform made it quick to iterate on prompts and retrieval steps for several chatbots.",
+            "tradeoff": "Some behaviour is shaped by the platform's limits."
+          },
+          {
+            "title": "A separate Python service for WhatsApp",
+            "why": "A small webhook service keeps the conversation logic apart from the messaging channel.",
+            "tradeoff": "One more service to deploy and monitor."
+          }
+        ],
+        "challenges": [
+          "Keeping answers grounded in the brand's content when questions drift off-topic.",
+          "Replying within the messaging webhook's time limits while waiting on a language model."
+        ],
+        "differently": "TODO_DIFFERENTLY"
+      },
+      "architecture": {
+        "rows": {
+          "users": "Users",
+          "channels": "Channels",
+          "services": "Services",
+          "ai": "AI and data"
+        },
+        "nodes": {
+          "cust": {
+            "title": "Customers",
+            "sub": "Web and WhatsApp"
+          },
+          "web": {
+            "title": "Next.js chat",
+            "sub": "Custom interface"
+          },
+          "twilio": {
+            "title": "Twilio",
+            "sub": "WhatsApp API"
+          },
+          "dify": {
+            "title": "DIFY.ai",
+            "sub": "RAG workflow"
+          },
+          "py": {
+            "title": "Python service",
+            "sub": "Webhook"
+          },
+          "qdrant": {
+            "title": "Qdrant",
+            "sub": "Vector search"
+          },
+          "llm": {
+            "title": "LLM API",
+            "sub": "OpenAI · Groq"
+          }
+        },
+        "alt": "RAG chatbots and WhatsApp agent architecture. Customers use a custom Next.js chat, which calls a DIFY.ai workflow that retrieves relevant passages from Qdrant and asks an LLM from OpenAI or Groq for the answer. On WhatsApp, Twilio forwards messages to a Python service that calls an LLM API and replies through Twilio."
       }
     },
     "ai-cv-builder": {
       "title": "AI CV Builder",
-      "titleAccent": "& Interview Prep",
-      "subtitle": "ATS resume generation + voice mock interview",
-      "summary": "ATS-friendly resume generation, parsing and job-description optimisation, plus a voice-based AI mock interview that gives candidates instant feedback.",
-      "seoTitle": "AI CV Builder with Voice Mock Interviews",
-      "seoDescription": "An AI CV builder by Arshed Ahmed: ATS-friendly resumes tailored to a job description, plus voice mock interviews with instant AI feedback, on Next.js and Groq.",
-      "outcome": "ATS-friendly resumes and voice mock interviews with instant AI feedback.",
-      "tag": "AI / LLM",
+      "titleAccent": "& Voice Interview Agent",
+      "subtitle": "ATS-friendly CVs and a voice mock-interview agent with instant AI feedback",
+      "summary": "Generates ATS-friendly CVs, parses existing ones and tailors them to a job description, then runs a voice mock interview: speech-to-text with Whisper, LLM-generated feedback and text-to-speech.",
+      "seoTitle": "AI CV Builder and Voice Interview Agent",
+      "seoDescription": "An AI CV builder by Arshed Ahmed: ATS-friendly CVs tailored to a job description, plus voice mock interviews with instant AI feedback, on Next.js and Groq.",
+      "outcome": "ATS-friendly CVs and voice mock interviews with instant AI feedback.",
+      "metric": "TODO_METRIC (e.g. users, CVs generated or interviews run)",
+      "tag": "AI · LLM",
       "role": "Full-stack development",
+      "proof": {
+        "voice": "Voice agent: Whisper and TTS",
+        "ats": "ATS-friendly output",
+        "typed": "Typed data access with Prisma"
+      },
+      "links": {},
       "coverAlt": "AI CV Builder resume editor",
       "screenshotAlts": {
         "resume-editor": "Resume editor with an ATS-optimised CV preview",
@@ -156,43 +408,167 @@
       "stackLabels": {
         "platform": "Platform"
       },
+      "case": {
+        "problem": "Job seekers often send CVs that applicant tracking systems parse badly, and they rarely get to practise interviews with useful feedback.",
+        "context": [
+          "The platform helps candidates build an ATS-friendly CV tailored to a job description, then rehearse out loud in a voice mock interview."
+        ],
+        "architecture": "A Next.js and TypeScript app handles the UI and server logic. CV generation, parsing and job-description matching call a Groq-hosted LLM. In the mock interview, Whisper turns spoken answers into text and the LLM writes feedback. Data lives in PostgreSQL through Prisma.",
+        "decisions": [
+          {
+            "title": "Groq for response time",
+            "why": "A fast-inference LLM host makes CV suggestions and interview feedback feel immediate.",
+            "tradeoff": "A narrower choice of models than the largest providers offer."
+          },
+          {
+            "title": "Speak, don't type",
+            "why": "Whisper speech-to-text lets candidates answer out loud, as they would in a real interview.",
+            "tradeoff": "Transcription adds a step, and time, to every answer."
+          },
+          {
+            "title": "Match before rewriting",
+            "why": "The CV is compared against the target job description before any changes are generated.",
+            "tradeoff": "An extra model call per tailoring request."
+          }
+        ],
+        "challenges": [
+          "Keeping the voice round trip short enough to feel like a conversation.",
+          "Producing CV layouts that applicant tracking systems parse reliably."
+        ],
+        "differently": "TODO_DIFFERENTLY"
+      },
       "architecture": {
-        "rows": { "users": "Users", "app": "App", "aiData": "AI + Data" },
+        "rows": {
+          "users": "Users",
+          "app": "App",
+          "aiData": "AI and data"
+        },
         "nodes": {
-          "cand": { "title": "Candidates", "sub": "Web + microphone" },
-          "next": { "title": "Next.js app", "sub": "TypeScript · API routes" },
-          "groq": { "title": "Groq LLM", "sub": "Resume + feedback" },
-          "whisper": { "title": "Whisper", "sub": "Speech-to-text" },
-          "pg": { "title": "PostgreSQL", "sub": "Prisma" }
-        }
-      }
+          "cand": {
+            "title": "Candidates",
+            "sub": "Web and microphone"
+          },
+          "next": {
+            "title": "Next.js app",
+            "sub": "TypeScript · API routes"
+          },
+          "groq": {
+            "title": "Groq LLM",
+            "sub": "CV and feedback"
+          },
+          "whisper": {
+            "title": "Whisper",
+            "sub": "Speech to text"
+          },
+          "pg": {
+            "title": "PostgreSQL",
+            "sub": "Prisma"
+          },
+          "tts": {
+            "title": "Text-to-speech",
+            "sub": "Questions and feedback"
+          }
+        },
+        "alt": "AI CV Builder architecture. Candidates use a Next.js app that calls a Groq-hosted language model for CVs and feedback, Whisper for speech-to-text, a text-to-speech service to speak questions and feedback, and PostgreSQL through Prisma for data."
+      },
+      "roleShort": "Full-stack developer"
     },
-    "whatsapp-ai-order-bot": {
-      "title": "WhatsApp AI",
-      "titleAccent": "Order Bot",
-      "subtitle": "Conversational ordering and support on WhatsApp",
-      "summary": "A WhatsApp AI chatbot built with Python, LLM APIs and Twilio that automates customer conversations.",
-      "seoTitle": "WhatsApp AI Bot That Automates Customer Chats",
-      "seoDescription": "A WhatsApp AI chatbot Arshed Ahmed built and deployed at Softsora with Python, LLM APIs and Twilio, automating customer conversations on WhatsApp.",
-      "outcome": "Automated customer conversations on WhatsApp with an LLM-powered bot.",
-      "tag": "Automation",
-      "role": "Developer: built and deployed the bot",
-      "coverAlt": "WhatsApp AI order bot conversation",
+    "slmarket-marketplace": {
+      "title": "SLMarket",
+      "titleAccent": "Marketplace",
+      "subtitle": "A multilingual marketplace for buyers and sellers across Sri Lanka, in development",
+      "summary": "The second half of the SLMarket ecosystem, built alone: a multilingual marketplace connecting buyers and sellers across Sri Lanka. It is in development; a pre-launch preview is online.",
+      "seoTitle": "SLMarket Marketplace: Multilingual, In Development",
+      "seoDescription": "The SLMarket marketplace by Arshed Ahmed: a multilingual Next.js, PostgreSQL and Redis marketplace for buyers and sellers across Sri Lanka, in development.",
+      "outcome": "Built alone on Next.js, PostgreSQL and Redis; in development ahead of launch.",
+      "metric": "TODO_METRIC (true progress items, e.g. what is finished before launch)",
+      "tag": "E-commerce",
+      "role": "Founder and sole engineer: product, architecture, full-stack development, CI/CD and deployment",
+      "roleShort": "Solo founder & engineer",
+      "proof": {
+        "tests": "Unit and integration tests",
+        "cache": "Redis caching",
+        "i18n": "Locale-based routing"
+      },
+      "links": {
+        "marketplace": "slmarket.lk"
+      },
+      "coverAlt": "SLMarket marketplace home page",
       "screenshotAlts": {
-        "chat-1": "WhatsApp conversation in which the bot answers a customer question",
-        "chat-2": "Order confirmation message sent by the bot in WhatsApp"
+        "marketplace-home": "SLMarket marketplace home page with categories and product listings (pre-launch preview)",
+        "marketplace-mobile": "SLMarket marketplace on a phone (pre-launch preview)"
       },
       "stackLabels": {
-        "bot": "Bot"
+        "marketplace": "Marketplace"
+      },
+      "case": {
+        "problem": "Buyers and sellers across Sri Lanka needed one place to trade online, in the language they are most comfortable with.",
+        "context": [
+          "The marketplace is the storefront half of the SLMarket ecosystem; SLMarket Flow, the POS/ERP, is already live. The marketplace is in development, and a pre-launch preview is online at slmarket.lk.",
+          "I own it end to end: product scope, data model, frontend, backend, tests, CI/CD and hosting."
+        ],
+        "architecture": "A Next.js and TypeScript app on PostgreSQL through Prisma, with Redis for caching and Cloudinary for media, deployed on Vercel and released through GitHub Actions. Locale-based routing serves translated content.",
+        "decisions": [
+          {
+            "title": "Next.js on Vercel for a public storefront",
+            "why": "The marketplace is public and search-sensitive, so server-rendered Next.js pages on Vercel suit it.",
+            "tradeoff": "A different stack from Flow, so two codebases to maintain alone."
+          },
+          {
+            "title": "Relational data, cached reads",
+            "why": "Listings, sellers and orders are relational, so PostgreSQL with Prisma keeps types aligned from schema to UI, and Redis caches the read-heavy paths.",
+            "tradeoff": "A cache means invalidation rules to get right whenever a listing or price changes."
+          },
+          {
+            "title": "Tests before launch",
+            "why": "Unit and integration tests protect the core marketplace flows and run in GitHub Actions before every release.",
+            "tradeoff": "Slower early iterations."
+          }
+        ],
+        "challenges": [
+          "Locale-based routing and translated content for a multi-language audience.",
+          "Authentication, role-based authorisation and end-to-end order workflows for buyers and sellers."
+        ],
+        "differently": "TODO_DIFFERENTLY"
       },
       "architecture": {
-        "rows": { "users": "Users", "channel": "Channel", "service": "Service", "ai": "AI" },
+        "rows": {
+          "users": "Users",
+          "app": "App",
+          "data": "Data",
+          "delivery": "Delivery"
+        },
         "nodes": {
-          "cust": { "title": "Customers", "sub": "WhatsApp" },
-          "twilio": { "title": "Twilio", "sub": "WhatsApp API" },
-          "py": { "title": "Python service", "sub": "Webhook + logic" },
-          "llm": { "title": "LLM API", "sub": "Intent + replies" }
-        }
+          "buyers": {
+            "title": "Buyers",
+            "sub": "Web, multilingual"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "sub": "Web"
+          },
+          "market": {
+            "title": "Marketplace",
+            "sub": "Next.js · TypeScript"
+          },
+          "pg": {
+            "title": "PostgreSQL",
+            "sub": "Prisma"
+          },
+          "redis": {
+            "title": "Redis",
+            "sub": "Cache"
+          },
+          "cdn": {
+            "title": "Cloudinary",
+            "sub": "Media"
+          },
+          "vercel": {
+            "title": "Vercel",
+            "sub": "GitHub Actions"
+          }
+        },
+        "alt": "SLMarket marketplace architecture. Buyers and sellers use a Next.js and TypeScript app that stores data in PostgreSQL through Prisma, caches with Redis and keeps media on Cloudinary. It is deployed on Vercel and released through GitHub Actions."
       }
     }
   },
@@ -200,104 +576,169 @@
     "breadcrumbAria": "Breadcrumb",
     "home": "Home",
     "breadcrumbHome": "Home",
+    "work": "Work",
+    "problem": "Problem",
+    "outcome": "Outcome",
+    "timeline": "Timeline",
+    "stack": "Stack",
+    "context": "Context",
+    "architecture": "Architecture",
+    "decisions": "Hard decisions and trade-offs",
+    "tradeoff": "Trade-off:",
+    "challenges": "Challenges",
     "screenshots": "Screenshots",
+    "links": "Links",
+    "present": "present",
     "moreProjectsAria": "More projects",
     "allProjects": "All projects",
-    "next": "Next: {title}",
+    "nextProject": "Next project",
     "stackAria": "{label} stack",
     "architectureTitle": "{title} system architecture",
-    "architectureEdge": "{from} connects to {to}",
-    "noPublicLink": "This project has no public link. I am happy to walk through it in an interview.",
+    "noPublicLink": "This project has no public link. I'm happy to walk through it in an interview.",
     "opensNewTab": " (opens in a new tab)",
     "ogImageAlt": "{title} case study by {name}: {subtitle}",
-    "ogEyebrow": "Case study"
+    "ogEyebrow": "Case study",
+    "glance": "At a glance",
+    "status": "Status",
+    "differently": "What I would do differently",
+    "role": "Role"
   },
   "experience": {
-    "eyebrow": "Experience",
-    "title": "Where I have worked",
+    "kicker": "Experience",
+    "title": "Where I've worked",
     "present": "Present",
     "selfEmployed": "Self-employed",
+    "types": {
+      "founder": "Own product",
+      "fullTime": "Full-time",
+      "freelance": "Freelance",
+      "internship": "Internship"
+    },
     "items": {
       "slmarket": {
-        "role": "Full-Stack Developer",
+        "role": "Founder & Full-Stack Developer",
+        "company": "SLMarket (pre-launch)",
+        "context": "My own product: a POS/ERP and a marketplace",
         "bullets": [
-          "Designed, built and launched two products solo: a multilingual marketplace (slmarket.lk) and SLMarket Flow, a real-time POS/ERP.",
-          "Automated releases with GitHub Actions CI/CD, applied TDD with unit and integration tests, and added role-based authorisation and Redis caching."
+          "Built SLMarket Flow, a real-time POS/ERP, alone and shipped it; it is live with real users.",
+          "Building the slmarket.lk multilingual marketplace on Next.js, PostgreSQL and Redis; it is in development, with a pre-launch preview online.",
+          "Release both through GitHub Actions CI/CD, with unit and integration tests, role-based access and Redis caching."
         ]
       },
       "softsora": {
         "role": "Software Engineer",
+        "company": "Softsora (Pvt) Ltd",
+        "context": "Software company building SaaS and AI products",
         "bullets": [
-          "Implemented Stripe billing (subscriptions, one-time payments, automated proration, webhooks and refunds), processing 200+ transactions across 10+ products.",
-          "Built and deployed Node.js, Express.js and MongoDB services for Next.js and TypeScript frontends, with Jest unit and integration tests covering payment and API logic."
+          "Built Stripe billing (subscriptions, one-time payments, proration, webhooks and refunds) that processed 200+ transactions across 10+ products.",
+          "Shipped Node.js, Express.js and MongoDB services for Next.js and TypeScript frontends, with Jest unit and integration tests on payment and API logic."
         ]
       },
       "softsoraAssociate": {
         "role": "Associate Software Engineer",
+        "company": "Softsora (Pvt) Ltd",
+        "context": "Promoted to Software Engineer in March 2025",
         "bullets": [
-          "Launched AI chatbot solutions for a leading oven company by integrating DIFY.ai workflows with custom Next.js interfaces.",
-          "Automated customer interactions with a WhatsApp AI chatbot built with Python, LLM APIs and Twilio."
+          "Built RAG chatbots for a leading oven brand that guide customers through appliance usage and recipes, using LLMs (OpenAI, Groq), Qdrant vector retrieval and custom Next.js interfaces.",
+          "Built and deployed an LLM-powered WhatsApp AI agent with Python and Twilio that automates customer conversations."
         ]
       },
       "freelance": {
         "role": "Freelance Software Developer",
+        "company": "",
+        "context": "Client web applications",
         "bullets": [
-          "Delivered client web applications end-to-end, from requirements to deployment, using React, Node.js, Express.js and Spring Boot.",
-          "Built a sales counting and analysis tool that replaced a client's manual process."
+          "Delivered client web apps end to end, from requirements to deployment, with React, Node.js, Express.js and Spring Boot.",
+          "Replaced a client's manual sales counting with a sales counting and analysis tool."
         ]
       },
       "elzian": {
         "role": "Software Engineer Intern",
+        "company": "Elzian Agro (Pvt) Ltd",
+        "context": "Enterprise applications",
         "bullets": [
           "Built full-stack features with the MERN stack for enterprise applications.",
-          "Implemented REST APIs and database operations across the SDLC, from requirements to testing."
+          "Implemented REST APIs and database operations from requirements through testing."
         ]
       }
     }
   },
   "skills": {
-    "eyebrow": "Skills",
-    "title": "Technologies I work with",
-    "groups": {
-      "frontend": "Frontend",
-      "backend": "Backend and Data",
-      "ai": "AI and Integrations",
-      "devops": "DevOps and Testing"
+    "kicker": "Skills",
+    "title": "My stack, by depth",
+    "description": "Grouped by how I've used each tool, not by self-rated percentages.",
+    "tiers": {
+      "core": {
+        "title": "Core",
+        "note": "Used in production, recently and in depth"
+      },
+      "working": {
+        "title": "Working",
+        "note": "Shipped with it; comfortable picking it up again"
+      },
+      "familiar": {
+        "title": "Working knowledge",
+        "note": "Used in projects; would need a short ramp-up"
+      }
     },
     "items": {
       "restApi": "REST API design",
-      "stripe": "Stripe (subscriptions, proration, webhooks, refunds)"
+      "stripe": "Stripe billing",
+      "i18n": "i18n and RTL layouts",
+      "embeddings": "Embeddings",
+      "agentic": "Agentic AI"
     }
   },
+  "credibility": {
+    "kicker": "Credentials",
+    "title": "Education, certifications and code",
+    "education": "Education",
+    "certifications": "Certifications",
+    "verify": "Verify",
+    "github": "GitHub",
+    "githubBody": "Public repositories and contribution history.",
+    "githubCta": "View GitHub profile",
+    "repos": {},
+    "references": "References",
+    "referenceItems": {},
+    "attested": "Degree certificates attested",
+    "verifyCredly": "Verify on Credly",
+    "courseCredential": "Course credential"
+  },
   "teaching": {
-    "eyebrow": "Teaching",
+    "kicker": "Mentoring",
     "title": "Teaching and mentoring",
+    "description": "Alongside engineering, I teach developers and review their code.",
     "present": "Present",
     "items": {
       "solitrium": {
-        "role": "Course Instructor & Founder",
-        "detail": "Teaching full-stack development, OOP, system design, SDLC and Git. Guided 20+ BIT final-year projects through code review."
+        "role": "Founder and Course Instructor",
+        "detail": "Teach full-stack development, OOP, system design, the SDLC and Git. Guided 20+ BIT final-year projects through code review."
       },
       "earth": {
-        "role": "Junior Lecturer / Demonstrator (Part-time)",
-        "detail": "Taught Web Development, UX Design, Programming, OOP, system design, SDLC and Mathematics, and led Java and web lab sessions."
+        "role": "Junior Lecturer and Demonstrator (part-time)",
+        "detail": "Taught web development, UX design, programming, OOP, system design, the SDLC and mathematics, and led Java and web lab sessions."
       }
     }
   },
   "about": {
-    "eyebrow": "About",
-    "title": "From idea to live system",
+    "kicker": "About",
+    "title": "From the first sketch to the system people use",
     "portraitAlt": "Head-and-shoulders portrait of Arshed Ahmed",
-    "paragraph1": "I like owning a product from the first sketch to the system people use every day: shaping the data model, designing the API, building the interface, wiring payments and shipping it behind CI/CD.",
-    "paragraph2": "At Softsora I built SaaS platforms, Stripe billing and LLM-powered features. On my own I designed, built and launched SLMarket and SLMarket Flow. I also teach: I founded {academy} and have guided 20+ final-year projects through code review.",
-    "paragraph3": "I use Claude Code, GitHub Copilot and Cursor for speed, and I own the architecture and review every change myself.",
-    "quickFactsAria": "Quick facts",
-    "nationality": "Sri Lankan",
-    "basedIn": "Based in UAE",
-    "availableNow": "Available now",
-    "credentialsTitle": "Education and certifications",
-    "education": "Education",
-    "certifications": "Certifications",
+    "paragraph1": "I like owning a product from the first sketch to the system people use every day: shaping the data model, designing the API, building the interface, wiring up payments and shipping it behind CI/CD.",
+    "paragraph2": "At Softsora I built SaaS platforms, Stripe billing and LLM features. On my own I built SLMarket Flow, a POS/ERP that is now live, and I'm building its marketplace. I also founded {academy}, where I've guided 20+ final-year projects through code review.",
+    "paragraph3": "I use Claude Code, GitHub Copilot and Cursor for speed. I own the architecture and review every change myself.",
+    "factsAria": "Quick facts",
+    "facts": {
+      "based": "Location",
+      "basedValue": "Abu Dhabi, UAE · open across the UAE",
+      "visa": "Visa",
+      "notice": "Notice period",
+      "nationality": "Nationality",
+      "nationalityValue": "Sri Lankan",
+      "languages": "Languages",
+      "languagesValue": "English (professional), Sinhala and Tamil (native), Arabic (reading and writing fluent, speaking basic)"
+    },
     "degrees": {
       "bit": {
         "degree": "Bachelor of Information Technology (BIT)",
@@ -309,52 +750,158 @@
       }
     },
     "certs": {
-      "ethicalHacker": "Cisco Ethical Hacker",
-      "securityFundamentals": "Palo Alto Networks Security Fundamentals",
-      "jenkinsDocker": "Jenkins and Docker"
-    },
-    "languagesLabel": "Languages:",
-    "languagesList": "English (professional), Sinhala (native), Tamil (native), Arabic (basic)"
+      "ethicalHacker": "Ethical Hacker",
+      "securityFundamentals": "Security Fundamentals",
+      "jenkinsDocker": "Jenkins and Docker",
+      "cyberOps": "CyberOps Associate"
+    }
   },
   "contact": {
-    "eyebrow": "Contact",
-    "title": "Get in touch",
-    "description": "Hiring for a full-stack role, or have a product to build? Send a message or reach me directly.",
-    "noticeLabel": "Notice period:",
-    "noticeValue": "Immediate",
-    "visaLabel": "Visa status:",
-    "visaValue": "",
+    "kicker": "Contact",
+    "title": "Hiring for a full‑stack role? Let's talk.",
+    "description": "WhatsApp or email reaches me fastest. I can start immediately.",
+    "factsAria": "Availability details",
+    "reply": "Reply time",
+    "replyValue": "TODO_REPLY_TIME",
     "replyNote": "",
     "copyEmail": "Copy email address",
+    "cvValue": "PDF, English",
     "form": {
       "title": "Send a message",
       "name": "Name",
       "email": "Email",
       "message": "Message",
-      "messagePlaceholder": "A role, a project or a question",
+      "messageHint": "A role, a project or a question. 10 characters minimum.",
       "send": "Send message",
       "sending": "Sending…",
       "successTitle": "Thanks, your message is on its way.",
-      "successBody": "I'll get back to you at the email address you gave.",
+      "successBody": "I'll reply to the email address you gave.",
       "sendAnother": "Send another message",
       "failed": "Your message didn't send. Please try again, or email me directly at <email></email>.",
+      "rateLimited": "Several messages were just sent from this connection. Please email me directly at <email></email>.",
       "errors": {
         "nameMin": "Enter your name (at least 2 characters).",
         "nameMax": "Keep your name under 80 characters.",
-        "emailInvalid": "Enter a valid email address, like name@company.com.",
+        "emailInvalid": "Enter an email address like name@company.com.",
         "messageMin": "Add a few more details (at least 10 characters).",
-        "messageMax": "Keep your message under 2000 characters."
+        "messageMax": "Keep your message under 2,000 characters."
       }
-    }
+    },
+    "whatsappCta": "Message me on WhatsApp",
+    "whatsappMessage": "Hi Arshed, I found your portfolio and would like to talk about a role.",
+    "locationLine2": "Abu Dhabi, UAE · open across the UAE"
+  },
+  "closing": {
+    "proof": "Stripe billing behind 200+ transactions. A POS/ERP I built alone, live with real users.",
+    "cta": "Available now in the UAE. The CV has the details.",
+    "whatsapp": "Message on WhatsApp"
   },
   "footer": {
-    "rights": "© {year} {name}. All rights reserved."
+    "rights": "© {year} {name}"
   },
   "notFound": {
     "metaTitle": "Page not found",
     "title": "This page doesn't exist",
-    "description": "The link may be out of date. The projects and contact details are all on the home page.",
-    "goHome": "Go to home page",
-    "viewProjects": "View projects"
+    "description": "The link may be out of date. The projects, CV and contact details are all on the home page.",
+    "goHome": "Go to the home page",
+    "viewProjects": "Explore my work"
+  },
+  "services": {
+    "kicker": "Work with me",
+    "title": "Need something built? I take on focused projects.",
+    "description": "Three kinds of work I have already shipped in production and can build for you. Scope and timeline are agreed per project.",
+    "cta": "Discuss a project on WhatsApp",
+    "whatsappMessage": "Hi Arshed, I found your portfolio and would like to discuss a project.",
+    "items": {
+      "mvp": {
+        "title": "SaaS MVP",
+        "body": "From idea to a working first version you can put in front of users: data model, sign-in and roles, the core screens, and automated releases from day one.",
+        "points": [
+          "Next.js and TypeScript front end",
+          "Node.js or Laravel API on PostgreSQL or MySQL",
+          "Deployed with CI/CD"
+        ]
+      },
+      "billing": {
+        "title": "Stripe billing integration",
+        "body": "Subscriptions, one-time payments, plan changes, refunds and webhooks wired into your product, with tests around the money.",
+        "points": [
+          "Checkout and billing flows",
+          "Webhook-driven payment status",
+          "A payments view for your team"
+        ]
+      },
+      "whatsapp": {
+        "title": "RAG chatbot or WhatsApp AI agent",
+        "body": "An assistant that answers customers in plain language from your own content, on your website or on WhatsApp through the Twilio API.",
+        "points": [
+          "Answers grounded in your content (RAG)",
+          "Free-text messages understood by an LLM",
+          "Escalation to a person when needed"
+        ]
+      }
+    }
+  },
+  "covers": {
+    "stripe": {
+      "title": "Stripe billing lifecycle",
+      "nodes": {
+        "checkout": "Checkout",
+        "subscription": "Subscription",
+        "webhooks": "Webhook events",
+        "records": "Payment records",
+        "dashboard": "Live dashboard",
+        "proration": "Proration",
+        "refunds": "Refunds"
+      }
+    },
+    "rag": {
+      "title": "RAG pipeline",
+      "lanes": {
+        "index": "Index",
+        "answer": "Answer"
+      },
+      "nodes": {
+        "docs": "Brand content",
+        "embed": "Embeddings",
+        "qdrant": "Qdrant",
+        "question": "Question",
+        "retrieve": "Retrieve passages",
+        "llm": "LLM",
+        "reply": "Grounded answer"
+      }
+    },
+    "whatsapp": {
+      "title": "WhatsApp agent flow",
+      "nodes": {
+        "customer": "Customer",
+        "twilio": "Twilio",
+        "service": "Python service",
+        "llm": "LLM API",
+        "reply": "Reply"
+      }
+    },
+    "voice": {
+      "title": "Voice interview loop",
+      "nodes": {
+        "speak": "Candidate speaks",
+        "stt": "Whisper",
+        "llm": "Groq LLM",
+        "tts": "Text-to-speech",
+        "feedback": "Instant feedback"
+      }
+    },
+    "flow": {
+      "value": "Live",
+      "label": "Real-time POS/ERP, live with real users",
+      "facts": [
+        "Built solo",
+        "Laravel · Vue · Inertia",
+        "Role-based access"
+      ]
+    },
+    "marketplace": {
+      "comment": "pre-launch preview at slmarket.lk"
+    }
   }
 }

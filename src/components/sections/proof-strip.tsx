@@ -1,34 +1,26 @@
 import { useTranslations } from "next-intl";
-import { CountUp } from "@/components/motion/count-up";
 import { proof } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
-// 2x2 grid on mobile, one row of four from md.
-const cellBorders = [
-  "border-e border-b md:border-b-0",
-  "border-b md:border-b-0 md:border-e",
-  "border-e",
-  "",
-];
-
+/**
+ * Defensible facts only, as final text in the HTML. There is deliberately no count-up: the numbers are short, and
+ * an animation from 0 would show wrong values to crawlers, screen readers, print and reduced-motion visitors.
+ * Phones: one row per fact (number beside its label). From sm: one column per fact.
+ */
 export function ProofStrip() {
-  const t = useTranslations("stats");
+  const t = useTranslations("proof");
   return (
-    <section aria-label={t("aria")} className="pb-4">
+    <section aria-label={t("aria")} className="border-t border-line">
       <div className="container-page">
-        <dl className="card grid grid-cols-2 md:grid-cols-4">
-          {proof.map((item, i) => (
+        <dl className="grid sm:grid-cols-3">
+          {proof.map((item) => (
             <div
               key={item.key}
-              className={cn("flex flex-col-reverse items-center gap-1 border-line px-3 py-5 text-center md:py-6", cellBorders[i])}
+              className="flex items-baseline gap-4 border-b border-line py-4 last:border-b-0 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1.5 sm:border-b-0 sm:py-8 sm:pe-6 sm:not-last:border-e sm:not-first:ps-6"
             >
-              <dt className="text-xs text-muted md:text-sm">{t(item.key)}</dt>
-              <dd className="text-2xl font-bold tracking-tight md:text-3xl">
-                {"text" in item ? (
-                  <span className="text-accent">{item.text}</span>
-                ) : (
-                  <CountUp value={item.value} suffix={item.suffix} />
-                )}
+              <dt className="text-sm leading-snug text-muted">{t(item.key)}</dt>
+              <dd className="order-first min-w-16 font-mono text-3xl font-medium text-fg sm:order-none md:text-4xl">
+                {/* Isolated LTR so "200+" never renders as "+200" on the Arabic page. */}
+                <bdi dir="ltr">{item.value}</bdi>
               </dd>
             </div>
           ))}

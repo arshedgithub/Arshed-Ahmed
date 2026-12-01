@@ -2,9 +2,8 @@ import { useLocale } from "next-intl";
 import { catalog } from "@/i18n/messages";
 import { localePath, type Locale } from "@/i18n/routing";
 import type { Project } from "@/lib/content";
-import { homeSources, lastModified } from "@/lib/last-modified";
 import { absoluteUrl } from "@/lib/utils";
-import { experience, knowsAbout, knowsLanguage, site } from "@/lib/site";
+import { CONTENT_UPDATED, experience, knowsAbout, knowsLanguage, site } from "@/lib/site";
 
 function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -34,7 +33,7 @@ const localeUrl = (locale: Locale, path: string) => absoluteUrl(localePath(local
 export function HomeJsonLd() {
   const locale = useLocale();
   const { common, meta } = catalog(locale);
-  const modified = lastModified(...homeSources);
+  const modified = CONTENT_UPDATED.home;
   const url = locale === "en" ? site.url : localeUrl(locale, "/");
   return (
     <JsonLd
@@ -53,7 +52,7 @@ export function HomeJsonLd() {
             email: `mailto:${site.email}`,
             telephone: site.phoneE164,
             nationality: { "@type": "Country", name: "Sri Lanka" },
-            address: { "@type": "PostalAddress", addressCountry: "AE" },
+            address: { "@type": "PostalAddress", addressLocality: "Abu Dhabi", addressCountry: "AE" },
             sameAs: [site.linkedinUrl, site.githubUrl],
             knowsAbout: [...knowsAbout],
             knowsLanguage: [...knowsLanguage],

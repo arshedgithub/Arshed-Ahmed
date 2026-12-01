@@ -1,16 +1,16 @@
 import type { Viewport } from "next";
-import { NextIntlClientProvider, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteFooter } from "@/components/sections/site-footer";
-import { LocaleScript } from "@/components/seo/locale-script";
 import { ThemeScript } from "@/components/seo/theme-script";
-import { BottomNav } from "@/components/ui/bottom-nav";
+import { LocaleHint } from "@/components/ui/locale-hint";
 import { SiteHeader } from "@/components/ui/site-header";
 import { catalog } from "@/i18n/messages";
 import { localeDirection, type Locale } from "@/i18n/routing";
 import { THEME_COLORS } from "@/lib/site";
 
+// One theme-color per colour scheme. Once the head is parsed, ThemeScript points both at the theme actually in
+// use (dark by default, or the visitor's saved choice), so the browser chrome always matches the page.
 export const siteViewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
@@ -23,17 +23,16 @@ export const siteViewport: Viewport = {
 export function SiteDocument({
   locale,
   fontClassName,
-  redirectToSavedLocale = true,
+  showLocaleHint = true,
   children,
 }: {
   locale: Locale;
   fontClassName: string;
-  /** Off on the global 404: it has no locale of its own, so it can't be "the wrong one". */
-  redirectToSavedLocale?: boolean;
+  /** Off on the global 404: it has no locale of its own to be "the other one". */
+  showLocaleHint?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("common");
-  const { common, nav, contact } = catalog(locale);
   return (
     <html
       lang={locale}
@@ -45,25 +44,22 @@ export function SiteDocument({
       {/* eslint-disable-next-line @next/next/no-head-element -- this renders the root layouts' document. */}
       <head>
         <ThemeScript />
-        {redirectToSavedLocale && <LocaleScript locale={locale} />}
       </head>
-      <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 rounded-lg bg-accent-solid px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+          className="sr-only z-50 rounded-control bg-accent-solid px-4 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider locale={locale} messages={{ common, nav, contact }} timeZone="UTC">
-          <MotionProvider>
-            <SiteHeader />
-            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-              {children}
-            </main>
-            <SiteFooter />
-            <BottomNav />
-          </MotionProvider>
-        </NextIntlClientProvider>
+        {/* No NextIntlClientProvider: client components get their strings as props, so the browser never
+            downloads the message catalogs or the ICU formatter. */}
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        {showLocaleHint && <LocaleHint locale={locale} copy={{ en: catalog("en").localeHint, ar: catalog("ar").localeHint }} />}
       </body>
     </html>
   );
