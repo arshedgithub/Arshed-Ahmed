@@ -34,7 +34,8 @@ out of production builds. Details, file names and exact keys are in **[TODO_CONT
 - [ ] **"Work with me" wording** (`services` in both `messages/*.json`): confirm the three offers and their bullet points.
 - [ ] **Marketplace launch month** (`statuses[1].date` on SLMarket, `YYYY-MM`); the pill then reads "Coming soon · Mar 2027".
 - [ ] **Marketplace preview image**: see "Project screenshots" below.
-- [ ] Project metrics, timelines and team sizes; reply-time promise; domain email; Arabic CV PDF.
+- [ ] **Project metrics (next version)**: hidden for now with `SHOW_METRIC_TODOS = false` in `src/lib/todo.ts`; fill `projects.<slug>.metric` in both catalogs, then set it to `true` (or just fill them: real values show regardless).
+- [ ] Project timelines; reply-time promise; domain email; Arabic CV PDF.
 - [ ] Skill tiers, including where Redux Toolkit, Zustand, React Testing Library and Material UI belong (now: Working).
 - [ ] PageSpeed Insights on a Vercel preview URL (needs a pushed branch).
 - [ ] Upgrade Next.js 16.4.3 (`next build` reports a security advisory).

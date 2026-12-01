@@ -11,6 +11,12 @@ export const SHOW_TODO =
   process.env.NEXT_PUBLIC_SHOW_TODO === "1" ||
   (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_SHOW_TODO !== "0");
 
+/**
+ * Project metrics are parked until the next version: the TODO_METRIC texts stay in messages/*.json, but no
+ * placeholder marker renders for them, even in development. Set to true to see them again.
+ */
+export const SHOW_METRIC_TODOS = false;
+
 export function isTodo(value: string | null | undefined): boolean {
   return !value || value.includes("TODO_");
 }

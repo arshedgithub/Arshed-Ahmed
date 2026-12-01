@@ -6,7 +6,7 @@ import { ProjectCover } from "@/components/ui/project-cover";
 import { Chip, Known, Section, SectionHeading, StatusPill } from "@/components/ui/primitives";
 import { LocaleLink } from "@/i18n/link";
 import { getProjects, type Project } from "@/lib/content";
-import { isTodo } from "@/lib/todo";
+import { SHOW_METRIC_TODOS, isTodo } from "@/lib/todo";
 import { cn } from "@/lib/utils";
 
 /**
@@ -70,7 +70,7 @@ function ProjectCard({ project: p, featured = false }: { project: Project; featu
         </h3>
 
         <p className="mt-2 text-[0.9375rem] font-medium text-fg">{metricKnown ? p.metric : p.outcome}</p>
-        {!metricKnown && <Known value={p.metric} />}
+        {!metricKnown && SHOW_METRIC_TODOS && <Known value={p.metric} />}
 
         <p className="mt-3">
           <span className="sr-only">{t("roleAria")}: </span>
