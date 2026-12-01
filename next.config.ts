@@ -36,7 +36,8 @@ const nextConfig: NextConfig = {
     : {
         formats: ["image/avif", "image/webp"],
         // Largest source image is 1200px wide, so nothing above that is ever useful.
-        deviceSizes: [360, 414, 640, 750, 828, 1080, 1200],
+        // Screenshots are supplied at about 1600x1000, so widths up to 1600 can be served.
+        deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1600],
         imageSizes: [48, 96, 128, 192, 256, 384, 480],
       },
   // The canonical host is www (src/lib/site.ts). Vercel's domain settings already 308 the apex to www;
@@ -49,6 +50,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     // Pin the root: a stray lockfile higher up the tree would otherwise be picked up.
     root: process.cwd(),
+  },
+  // A renamed case study keeps its old URL working (server builds; public/_redirects covers Netlify).
+  async redirects() {
+    return [
+      { source: "/projects/whatsapp-ai-order-bot", destination: "/projects/rag-chatbots-whatsapp-ai-agent", permanent: true },
+      { source: "/ar/projects/whatsapp-ai-order-bot", destination: "/ar/projects/rag-chatbots-whatsapp-ai-agent", permanent: true },
+    ];
   },
   async headers() {
     // Vercel ignores public/_headers, so the same security headers are set here for server builds.

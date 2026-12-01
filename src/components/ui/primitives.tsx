@@ -1,6 +1,6 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { formatMonth, type ProjectStatus } from "@/lib/content";
+import type { ProjectStatusKind } from "@/lib/site";
 import { SHOW_TODO, isTodo } from "@/lib/todo";
 import { cn } from "@/lib/utils";
 
@@ -45,46 +45,30 @@ export function Known({ value, children }: { value: string; children?: (v: strin
 
 const statusStyles = {
   live: "text-live bg-live-soft",
-  dev: "text-dev bg-dev-soft",
-  soon: "text-dev bg-dev-soft",
-  client: "text-neutral bg-neutral-soft",
-  prototype: "text-neutral bg-neutral-soft",
+  "in-development": "text-dev bg-dev-soft",
+  "private-client": "text-neutral bg-neutral-soft",
 } as const;
 
 /**
- * Honest status pill: green only for products confirmed live, amber for in development, grey otherwise.
- * The dot pulses only for live products.
+ * Honest status chip: "Live" (green, only for products confirmed live), "In development" (amber),
+ * "Client work · private" (grey). An unconfirmed status renders nothing in production. The dot pulses only when live.
+ * `label` prefixes a product name (the two SLMarket rows).
  */
-export function StatusPill({ status }: { status: ProjectStatus }) {
+export function StatusPill({ status, label }: { status: ProjectStatusKind | "TODO_STATUS"; label?: string }) {
   const t = useTranslations("status");
-  const locale = useLocale();
-  if (status.kind === "TODO_STATUS") return <TodoMark>TODO_STATUS</TodoMark>;
-  // Launch date as "YYYY-MM" in site.ts, shown as "Mar 2027" / "مارس 2027".
-  const kindLabel =
-    (status.kind === "dev" || status.kind === "soon") && status.date && !isTodo(status.date)
-      ? t(status.kind === "dev" ? "devDate" : "soonDate", { date: formatMonth(status.date, locale) })
-      : t(status.kind);
+  if (status === "TODO_STATUS") return <TodoMark>TODO_STATUS</TodoMark>;
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs leading-4 font-medium",
-        statusStyles[status.kind],
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className={cn("relative size-1.5 shrink-0 rounded-full bg-current", status.kind === "live" && "pulse-dot")}
-      />
+    <span className={cn("inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs leading-4 font-medium", statusStyles[status])}>
+      <span aria-hidden="true" className={cn("relative size-1.5 shrink-0 rounded-full bg-current", status === "live" && "pulse-dot")} />
       <span className="text-fg">
-        {status.label && (
+        {label && (
           <>
-            <bdi>{status.label}</bdi>
+            <bdi>{label}</bdi>
             <span aria-hidden="true"> · </span>
           </>
         )}
-        <span className={status.kind === "live" ? "font-semibold" : undefined}>{kindLabel}</span>
+        <span className={status === "live" ? "font-semibold" : undefined}>{t(status)}</span>
       </span>
-      {(status.kind === "dev" || status.kind === "soon") && status.date && isTodo(status.date) && <TodoMark>{status.date}</TodoMark>}
     </span>
   );
 }

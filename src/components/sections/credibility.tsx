@@ -67,19 +67,30 @@ export function Credibility() {
                         </>
                       )}
                       <span className="font-mono text-xs">{c.year}</span>
+                      {c.course && (
+                        <>
+                          {" · "}
+                          {t("courseCredential")}
+                        </>
+                      )}
                     </p>
                   </div>
                   {isTodo(c.verifyUrl) ? (
                     <TodoMark className="mt-1 shrink-0">{c.verifyUrl}</TodoMark>
                   ) : (
+                    // Text link, no copied badge image. The visible words start the accessible name.
                     <a
                       href={c.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={t("verifyAria", { name })}
                       className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-accent hover:underline"
                     >
-                      {t("verify")}
+                      {c.platform === "credly" ? t("verifyCredly") : t("verify")}
+                      <span className="sr-only">
+                        {": "}
+                        {name}
+                        {caseStudy("opensNewTab")}
+                      </span>
                       <ArrowUpRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
                     </a>
                   )}

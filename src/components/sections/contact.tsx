@@ -6,7 +6,7 @@ import { Section, SectionHeading, TodoMark } from "@/components/ui/primitives";
 import { catalog } from "@/i18n/messages";
 import { cvFor } from "@/lib/cv";
 import type { Locale } from "@/i18n/routing";
-import { AVAILABILITY, VISA_STATUS, contactEmail, site, whatsappLink } from "@/lib/site";
+import { AVAILABILITY, LOCATION_STATUS_AR, VISA_STATUS, contactEmail, site, whatsappLink } from "@/lib/site";
 import { buttonClasses } from "@/components/ui/button";
 import { SHOW_TODO, isTodo } from "@/lib/todo";
 import { LazyContactForm } from "./lazy-contact-form";
@@ -34,16 +34,24 @@ export function Contact() {
   const whatsapp = whatsappLink(whatsappMessage);
   const cv = cvFor(locale);
 
-  // Visa and notice come from site.ts and render nothing while unset. Placeholder facts (reply time until it is
-  // set) are left out of production builds entirely.
-  const facts = (
-    [
-      { key: "visa", value: VISA_STATUS?.[locale] ?? "", Icon: Plane },
-      { key: "notice", value: AVAILABILITY?.[locale] ?? "", Icon: CalendarCheck },
-      { key: "location", value: t("locationValue"), Icon: MapPin },
-      { key: "reply", value: replyValue as string, Icon: Clock },
-    ] as const
-  ).filter((f) => f.value !== "" && (SHOW_TODO || !isTodo(f.value)));
+  // Status lines, built from site.ts constants (an unset constant drops its part). English:
+  // "UAE visit visa · Available to join immediately" / "Abu Dhabi, UAE · open across the UAE".
+  // Arabic says متواجد (present in), never مقيم (resident): "متواجد في الإمارات · تأشيرة زيارة".
+  const visa = VISA_STATUS?.[locale];
+  const availability = AVAILABILITY?.[locale];
+  const lines = (
+    locale === "ar"
+      ? [
+          { key: "visa", text: [LOCATION_STATUS_AR, visa].filter(Boolean).join(" · "), Icon: Plane },
+          { key: "availability", text: availability ?? "", Icon: CalendarCheck },
+          { key: "location", text: t("locationLine2"), Icon: MapPin },
+        ]
+      : [
+          { key: "visa", text: [visa, availability].filter(Boolean).join(" · "), Icon: Plane },
+          { key: "location", text: t("locationLine2"), Icon: MapPin },
+        ]
+  ).filter((l) => l.text !== "");
+  const replyShown = SHOW_TODO || !isTodo(replyValue);
 
   const channels = [
     { key: "whatsapp", value: site.phoneDisplay, href: whatsapp, Icon: WhatsAppIcon },
@@ -58,19 +66,22 @@ export function Contact() {
         <div>
           <SectionHeading id="contact-title" kicker={t("kicker")} title={t("title")} description={t("description")} className="mb-8" />
 
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line">
-            {facts.map(({ key, value, Icon }) => (
-              <div key={key} className="flex flex-col gap-1 bg-surface p-4 odd:last:col-span-2">
-                <dt className="flex items-center gap-1.5 text-xs text-muted">
-                  <Icon size={14} aria-hidden="true" />
-                  {t(key)}
-                </dt>
-                <dd className="text-[0.9375rem] font-medium text-fg">
-                  {isTodo(value) ? <TodoMark>{value}</TodoMark> : value}
-                </dd>
-              </div>
+          <ul aria-label={t("factsAria")} className="grid gap-2 rounded-card border border-line bg-surface p-4">
+            {lines.map(({ key, text, Icon }) => (
+              <li key={key} className="flex items-start gap-2.5 text-[0.9375rem] font-medium text-fg">
+                <Icon size={16} aria-hidden="true" className="mt-1 shrink-0 text-muted" />
+                {text}
+              </li>
             ))}
-          </dl>
+            {replyShown && (
+              <li className="flex items-start gap-2.5 text-[0.9375rem] text-fg">
+                <Clock size={16} aria-hidden="true" className="mt-1 shrink-0 text-muted" />
+                <span>
+                  {t("reply")}: {isTodo(replyValue) ? <TodoMark>{replyValue}</TodoMark> : replyValue}
+                </span>
+              </li>
+            )}
+          </ul>
           {replyNote && <p className="mt-3 text-sm text-muted">{replyNote}</p>}
 
           {/* WhatsApp is the primary contact action: one tap, with a prefilled first message in the page's language. */}

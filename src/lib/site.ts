@@ -12,14 +12,19 @@
 export const SITE_URL = "https://www.arshedahmed.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/arshedahmed";
 export const ACADEMY_NAME = "Solitrium Academy";
+/** SLMarket dates for Experience and both SLMarket case studies ("Jul 2026 – Present"). End stays null until confirmed. */
 export const SLMARKET_START_ISO = "2026-07";
+export const SLMARKET_END_ISO: string | null = null;
 
 /**
  * Work authorisation and notice, shown in Contact (and About) as "Visa status: … · Notice period: …".
  * Set a value to null to hide that line entirely; nothing renders until it is filled.
  */
-export const VISA_STATUS: { en: string; ar: string } | null = { en: "UAE visit visa", ar: "تأشيرة زيارة للإمارات" };
-export const AVAILABILITY: { en: string; ar: string } | null = { en: "Immediate", ar: "فوراً" };
+export const VISA_STATUS: { en: string; ar: string } | null = { en: "UAE visit visa", ar: "تأشيرة زيارة" };
+export const AVAILABILITY: { en: string; ar: string } | null = {
+  en: "Available to join immediately",
+  ar: "متاح للانضمام فوراً",
+};
 
 /**
  * How the Arabic page describes where Arshed is. "متواجد" (present in) rather than "مقيم" (resident), because
@@ -40,7 +45,8 @@ export const CONTENT_UPDATED = {
     slmarket: "2026-12-01",
     "ai-business-support-saas": "2026-12-01",
     "ai-cv-builder": "2026-12-01",
-    "whatsapp-ai-order-bot": "2026-12-01",
+    "rag-chatbots-whatsapp-ai-agent": "2026-12-01",
+    "slmarket-marketplace": "2026-12-01",
   } as Record<string, string>,
 };
 
@@ -104,7 +110,7 @@ export const nav = [
 export const proof = [
   { key: "years", value: "4+" },
   { key: "transactions", value: "200+" },
-  { key: "live", value: "1" },
+  { key: "solo", value: "2" },
   // A fourth cell goes here only once Arshed confirms it (candidate: { key: "mentored", value: "20+" }).
 ] as const;
 
@@ -140,20 +146,26 @@ export const skillTiers = [
       "MySQL",
       "MongoDB",
       "Redis",
-      "Docker",
       "JWT / RBAC",
+      { key: "i18n" },
       "OpenAI API",
       "Groq",
       "Whisper",
-      "Twilio WhatsApp API",
+      "RAG",
+      "Qdrant",
+      { key: "embeddings" },
+      { key: "agentic" },
       "DIFY.ai",
+      "Twilio WhatsApp API",
       "Python",
+      "FastAPI",
       "Vercel",
     ],
   },
   {
     key: "familiar",
-    items: ["AWS", "Spring Boot", "Java", "Cloudinary", "cPanel"],
+    // Labelled "Working knowledge" (messages: skills.tiers.familiar), as on the CV.
+    items: ["LangChain", "LangGraph", "Docker", "Jenkins", "AWS", "Spring Boot", "Java", "Cloudinary", "cPanel"],
   },
 ] as const;
 
@@ -178,9 +190,17 @@ export const education = [
 
 /** `verifyUrl`: the issuer's credential page. Shown as "Verify" once it is a real URL. */
 export const certifications = [
-  { key: "ethicalHacker", issuer: "Cisco", year: "2026", verifyUrl: "TODO_LINK" },
-  { key: "securityFundamentals", issuer: "Palo Alto Networks", year: "2026", verifyUrl: "TODO_LINK" },
-  { key: "jenkinsDocker", issuer: "TODO_ISSUER", year: "2026", verifyUrl: "TODO_LINK" },
+  {
+    key: "cyberOps",
+    issuer: "Cisco Networking Academy",
+    year: "2026",
+    verifyUrl: "https://www.credly.com/badges/71e065d5-2e1f-488b-9874-89efefc7a956",
+    platform: "credly",
+    course: true,
+  },
+  { key: "ethicalHacker", issuer: "Cisco Networking Academy", year: "2026", verifyUrl: "TODO_LINK", platform: null, course: false },
+  { key: "securityFundamentals", issuer: "Palo Alto Networks", year: "2026", verifyUrl: "TODO_LINK", platform: null, course: false },
+  { key: "jenkinsDocker", issuer: "School of DevOps (Udemy)", year: "2026", verifyUrl: "TODO_LINK", platform: null, course: false },
 ] as const;
 
 /**
@@ -222,35 +242,43 @@ export const knowsAbout = [
 // ---------- Projects ----------
 
 /**
- * Status pill colours: live = green (only for products Arshed confirms are live), dev = amber,
- * client / prototype = grey. `date` is the launch month for "dev" (placeholder until confirmed).
+ * One honest status per project: live (green) only for products Arshed confirms real users use today;
+ * in-development (amber); private-client (grey) for company and client work. "TODO_STATUS" renders no chip.
  */
-export type StatusKind = "live" | "dev" | "soon" | "client" | "prototype";
+export type ProjectStatusKind = "live" | "in-development" | "private-client";
+
+/**
+ * How the card and case-study cover is drawn. A real screenshot always wins when its file exists; otherwise the
+ * fallback below is used. Never a placeholder, never a recreation of client UI.
+ */
+export type CoverFallback =
+  | { variant: "diagram"; diagram: "stripe" | "rag" | "whatsapp" | "voice" }
+  | { variant: "metric"; key: "flow" }
+  | { variant: "code"; key: "marketplace" };
 
 export type ProjectFacts = {
   slug: string;
-  /** One pill per product; labels are in messages: projects.<slug>.statuses.<key>. */
-  statuses: { key: string; kind: StatusKind | "TODO_STATUS"; date?: string }[];
+  status: ProjectStatusKind | "TODO_STATUS";
   /** True only when Arshed built it alone. */
   solo: boolean;
-  /** Whose product it is. "TODO_OWNER" until confirmed: the card then says nothing about ownership. */
-  owner: "self" | "company" | "TODO_OWNER";
-  /** The employer the work was done at (owner "company"). */
-  company: string | null;
   /** ISO months; placeholders until confirmed. */
   timeline: { startISO: string; endISO: string | null };
   stack: { key: string; items: string[] }[];
-  /** Keys into messages: projects.<slug>.proof. Only things that are true of the build. */
+  /** Keys into messages: projects.<slug>.proof. Only things that are true of the build. Max 3 on the card. */
   proofChips: string[];
-  /** Public links. `kind` picks the label: visit the live product, a demo video, or a staging demo. */
+  /**
+   * Public links. `live` renders "Live site ↗" on the card (public live products only); `preview` (pre-launch) and
+   * the others appear on the case study only.
+   */
   links: { key: string; href: string; kind: "live" | "preview" | "demo" | "staging" | "github" }[];
   /**
    * Image slots in /public/images/projects/<slug>/: cover.webp plus <id>.webp per screenshot
-   * (browser shots 1280x800, phone shots 390x845). Missing files render a labelled schematic instead.
+   * (browser shots 1600x1000, phone shots 390x845, WebP or AVIF under 150 KB). Missing files fall back to `cover`.
    */
   screenshots: { id: string; device: "browser" | "phone" }[];
-  /** Which schematic illustration stands in until real screenshots exist. */
-  schematic: "marketplace" | "dashboard" | "editor" | "chat";
+  cover: CoverFallback;
+  /** Extra original diagrams shown in the case study (translated per locale). */
+  diagrams?: ("stripe" | "rag" | "whatsapp" | "voice")[];
   /** Layered system diagram; ids key into the project's messages for labels. */
   architecture: {
     rows: { id: string; nodes: string[] }[];
@@ -258,75 +286,46 @@ export type ProjectFacts = {
   };
 };
 
+/** Card order: SLMarket Flow (featured), AI Business Support SaaS, RAG & WhatsApp, AI CV Builder, Marketplace. */
 export const projects: ProjectFacts[] = [
   {
     slug: "slmarket",
-    statuses: [
-      { key: "flow", kind: "live" },
-      { key: "marketplace", kind: "soon", date: "TODO_DATE" },
-    ],
+    status: "live",
     solo: true,
-    owner: "self",
-    company: null,
-    timeline: { startISO: SLMARKET_START_ISO, endISO: null },
-    stack: [
-      {
-        key: "flow",
-        items: ["Laravel", "Vue.js", "Inertia.js", "MySQL", "GitHub Actions", "cPanel"],
-      },
-      {
-        key: "marketplace",
-        items: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Redis", "Cloudinary", "GitHub Actions", "Vercel"],
-      },
-    ],
-    proofChips: ["ci", "tests", "rbac", "cache"],
-    links: [
-      { key: "flow", href: "https://flow.slmarket.lk", kind: "live" },
-      // Reachable but not launched: labelled as a pre-launch preview, never as live.
-      { key: "marketplace", href: "https://slmarket.lk", kind: "preview" },
-    ],
-    screenshots: [
-      { id: "flow-pos", device: "browser" },
-      { id: "marketplace-home", device: "browser" },
-      { id: "marketplace-mobile", device: "phone" },
-    ],
-    schematic: "marketplace",
+    timeline: { startISO: SLMARKET_START_ISO, endISO: SLMARKET_END_ISO },
+    stack: [{ key: "flow", items: ["Laravel", "Vue.js", "Inertia.js", "MySQL", "PHP", "GitHub Actions", "cPanel"] }],
+    proofChips: ["rbac", "orders", "ci"],
+    links: [{ key: "flow", href: site.products.flow, kind: "live" }],
+    screenshots: [{ id: "flow-pos", device: "browser" }],
+    cover: { variant: "metric", key: "flow" },
     architecture: {
       rows: [
-        { id: "users", nodes: ["staff", "sellers", "buyers"] },
-        { id: "apps", nodes: ["flow", "market"] },
-        { id: "data", nodes: ["mysql", "pg", "redis", "cdn"] },
-        { id: "delivery", nodes: ["cpanel", "vercel"] },
+        { id: "users", nodes: ["staff", "sellers"] },
+        { id: "app", nodes: ["flow"] },
+        { id: "data", nodes: ["mysql"] },
+        { id: "delivery", nodes: ["cpanel"] },
       ],
       edges: [
         ["staff", "flow"],
         ["sellers", "flow"],
-        ["sellers", "market"],
-        ["buyers", "market"],
         ["flow", "mysql"],
-        ["market", "pg"],
-        ["market", "redis"],
-        ["market", "cdn"],
         ["mysql", "cpanel"],
-        ["pg", "vercel"],
       ],
     },
   },
   {
     slug: "ai-business-support-saas",
-    statuses: [{ key: "main", kind: "client" }],
+    status: "private-client",
     solo: false,
-    owner: "company",
-    company: "Softsora (Pvt) Ltd",
     timeline: { startISO: "TODO_DATE", endISO: "TODO_DATE" },
-    stack: [{ key: "platform", items: ["Next.js", "TypeScript", "Express.js", "Node.js", "Stripe", "Jest"] }],
-    proofChips: ["webhooks", "proration", "tests", "dashboard"],
+    stack: [{ key: "platform", items: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Stripe", "Jest"] }],
+    proofChips: ["webhooks", "proration", "dashboard"],
     links: [],
     screenshots: [
       { id: "payments-dashboard", device: "browser" },
       { id: "chatbot", device: "browser" },
     ],
-    schematic: "dashboard",
+    cover: { variant: "diagram", diagram: "stripe" },
     architecture: {
       rows: [
         { id: "users", nodes: ["biz", "team"] },
@@ -345,11 +344,44 @@ export const projects: ProjectFacts[] = [
     },
   },
   {
+    slug: "rag-chatbots-whatsapp-ai-agent",
+    status: "private-client",
+    solo: false,
+    timeline: { startISO: "2024-08", endISO: "2025-02" },
+    stack: [
+      { key: "ai", items: ["DIFY.ai", "OpenAI API", "Groq", "Qdrant", "Python"] },
+      { key: "channels", items: ["Next.js", "Twilio", "WhatsApp API"] },
+    ],
+    proofChips: ["qdrant", "whatsapp", "deployed"],
+    links: [],
+    screenshots: [
+      { id: "rag-chat", device: "browser" },
+      { id: "whatsapp-chat", device: "phone" },
+    ],
+    cover: { variant: "diagram", diagram: "rag" },
+    diagrams: ["whatsapp"],
+    architecture: {
+      rows: [
+        { id: "users", nodes: ["cust"] },
+        { id: "channels", nodes: ["web", "twilio"] },
+        { id: "services", nodes: ["dify", "py"] },
+        { id: "ai", nodes: ["qdrant", "llm"] },
+      ],
+      edges: [
+        ["cust", "web"],
+        ["cust", "twilio"],
+        ["web", "dify"],
+        ["twilio", "py"],
+        ["dify", "qdrant"],
+        ["dify", "llm"],
+        ["py", "llm"],
+      ],
+    },
+  },
+  {
     slug: "ai-cv-builder",
-    statuses: [{ key: "main", kind: "TODO_STATUS" }],
+    status: "TODO_STATUS",
     solo: false, // TODO: confirm solo or team (TODO_CONTENT.md).
-    owner: "TODO_OWNER",
-    company: null,
     timeline: { startISO: "TODO_DATE", endISO: "TODO_DATE" },
     stack: [{ key: "platform", items: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Groq", "Whisper"] }],
     proofChips: ["voice", "ats", "typed"],
@@ -358,48 +390,62 @@ export const projects: ProjectFacts[] = [
       { id: "resume-editor", device: "browser" },
       { id: "mock-interview", device: "phone" },
     ],
-    schematic: "editor",
+    cover: { variant: "diagram", diagram: "voice" },
     architecture: {
       rows: [
         { id: "users", nodes: ["cand"] },
         { id: "app", nodes: ["next"] },
-        { id: "aiData", nodes: ["groq", "whisper", "pg"] },
+        { id: "aiData", nodes: ["groq", "whisper", "tts", "pg"] },
       ],
       edges: [
         ["cand", "next"],
         ["next", "groq"],
         ["next", "whisper"],
+        ["next", "tts"],
         ["next", "pg"],
       ],
     },
   },
   {
-    slug: "whatsapp-ai-order-bot",
-    statuses: [{ key: "main", kind: "client" }],
-    solo: false,
-    owner: "company",
-    company: "Softsora (Pvt) Ltd",
-    timeline: { startISO: "TODO_DATE", endISO: "TODO_DATE" },
-    stack: [{ key: "bot", items: ["Python", "LLM APIs", "Twilio", "WhatsApp"] }],
-    proofChips: ["webhook", "llm", "deployed"],
-    links: [],
-    screenshots: [
-      { id: "chat-1", device: "phone" },
-      { id: "chat-2", device: "phone" },
+    slug: "slmarket-marketplace",
+    status: "in-development",
+    solo: true,
+    timeline: { startISO: SLMARKET_START_ISO, endISO: SLMARKET_END_ISO },
+    stack: [
+      { key: "marketplace", items: ["Next.js", "TypeScript", "PostgreSQL", "Redis", "Prisma", "Tailwind CSS", "Cloudinary", "Vercel"] },
     ],
-    schematic: "chat",
+    proofChips: ["tests", "cache", "i18n"],
+    // Reachable but not launched: shown on the case study as a pre-launch preview, never as "Live site".
+    links: [{ key: "marketplace", href: site.products.marketplace, kind: "preview" }],
+    screenshots: [
+      { id: "marketplace-home", device: "browser" },
+      { id: "marketplace-mobile", device: "phone" },
+    ],
+    cover: { variant: "code", key: "marketplace" },
     architecture: {
       rows: [
-        { id: "users", nodes: ["cust"] },
-        { id: "channel", nodes: ["twilio"] },
-        { id: "service", nodes: ["py"] },
-        { id: "ai", nodes: ["llm"] },
+        { id: "users", nodes: ["buyers", "sellers"] },
+        { id: "app", nodes: ["market"] },
+        { id: "data", nodes: ["pg", "redis", "cdn"] },
+        { id: "delivery", nodes: ["vercel"] },
       ],
       edges: [
-        ["cust", "twilio"],
-        ["twilio", "py"],
-        ["py", "llm"],
+        ["buyers", "market"],
+        ["sellers", "market"],
+        ["market", "pg"],
+        ["market", "redis"],
+        ["market", "cdn"],
+        ["pg", "vercel"],
       ],
     },
   },
 ];
+
+/** SLMarket's two products, shown as two status rows on both SLMarket case studies. */
+export const slmarketEcosystem = [
+  { key: "flow", status: "live", slug: "slmarket" },
+  { key: "marketplace", status: "in-development", slug: "slmarket-marketplace" },
+] as const;
+
+/** Old case-study URLs that moved; permanent redirects in next.config.ts and public/_redirects. */
+export const movedProjects = [{ from: "whatsapp-ai-order-bot", to: "rag-chatbots-whatsapp-ai-agent" }] as const;
