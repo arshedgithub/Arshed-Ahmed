@@ -63,7 +63,7 @@ export const site = {
   name: "Arshed Ahmed",
   email: "arshedahmedmail@gmail.com",
   /** A domain address (e.g. hello@arshedahmed.com) replaces the Gmail address everywhere once set. */
-  domainEmail: "TODO_DOMAIN_EMAIL",
+  domainEmail: "arshedahmedmail@gmail.com",
   phoneDisplay: "+971 56 428 9291",
   phoneE164: "+971564289291",
   whatsappUrl: "https://wa.me/971564289291",
@@ -198,9 +198,9 @@ export const certifications = [
     platform: "credly",
     course: true,
   },
-  { key: "ethicalHacker", issuer: "Cisco Networking Academy", year: "2026", verifyUrl: "TODO_LINK", platform: null, course: false },
-  { key: "securityFundamentals", issuer: "Palo Alto Networks", year: "2026", verifyUrl: "TODO_LINK", platform: null, course: false },
-  { key: "jenkinsDocker", issuer: "School of DevOps (Udemy)", year: "2026", verifyUrl: "TODO_LINK", platform: null, course: false },
+  { key: "ethicalHacker", issuer: "Cisco Networking Academy", year: "2026", verifyUrl: "", platform: null, course: false },
+  { key: "securityFundamentals", issuer: "Palo Alto Networks", year: "2026", verifyUrl: "", platform: null, course: false },
+  { key: "jenkinsDocker", issuer: "School of DevOps (Udemy)", year: "2026", verifyUrl: "", platform: null, course: false },
 ] as const;
 
 /**
@@ -380,7 +380,7 @@ export const projects: ProjectFacts[] = [
   },
   {
     slug: "ai-cv-builder",
-    status: "TODO_STATUS",
+    status: "in-development",
     solo: false, // TODO: confirm solo or team (TODO_CONTENT.md).
     timeline: { startISO: "TODO_DATE", endISO: "TODO_DATE" },
     stack: [{ key: "platform", items: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Groq", "Whisper"] }],

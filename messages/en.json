@@ -59,7 +59,7 @@
   "hero": {
     "imageAlt": "Arshed Ahmed in a sage suit jacket and white shirt",
     "headline": "I build and ship SaaS, secure payment systems and AI‑powered products.",
-    "lede": "Full-stack software engineer, 4+ years building software (2 full-time). I turn product requirements into production-ready applications, across backend architecture, web interfaces, payment integrations, AI features and deployment.",
+    "lede": "Full-stack software engineer, 4+ years building software. I turn product requirements into production-ready applications, across backend architecture, web interfaces, payment integrations, AI features and deployment.",
     "proofLabel": "Proven delivery",
     "proof": "Built secure Stripe billing at Softsora (subscriptions, proration, webhooks, refunds) supporting 200+ transactions across 10+ products.",
     "factsAria": "Availability",
@@ -108,7 +108,7 @@
       "seoTitle": "SLMarket Flow: a Live POS/ERP Built Solo",
       "seoDescription": "How Arshed Ahmed built SLMarket Flow alone: a real-time point-of-sale system with ERP features on Laravel, Vue and Inertia.js, live with real users.",
       "outcome": "Designed, built and shipped alone; live with real users.",
-      "metric": "TODO_METRIC (e.g. shops or daily sales running on Flow)",
+      "metric": "",
       "tag": "Retail · POS/ERP",
       "role": "Founder and sole engineer: product, architecture, full-stack development, CI/CD and deployment",
       "roleShort": "Solo founder & engineer",
