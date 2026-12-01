@@ -169,19 +169,57 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "Users", "apps": "Apps", "data": "Data", "delivery": "Delivery" },
+        "rows": {
+          "users": "Users",
+          "apps": "Apps",
+          "data": "Data",
+          "delivery": "Delivery"
+        },
         "nodes": {
-          "staff": { "title": "Shop staff", "sub": "POS" },
-          "sellers": { "title": "Sellers", "sub": "Web" },
-          "buyers": { "title": "Buyers", "sub": "Web, multilingual" },
-          "flow": { "title": "SLMarket Flow", "sub": "Laravel · Vue · Inertia" },
-          "market": { "title": "Marketplace", "sub": "Next.js · TypeScript" },
-          "mysql": { "title": "MySQL", "sub": "POS data" },
-          "pg": { "title": "PostgreSQL", "sub": "Prisma" },
-          "redis": { "title": "Redis", "sub": "Cache" },
-          "cdn": { "title": "Cloudinary", "sub": "Media" },
-          "cpanel": { "title": "cPanel", "sub": "GitHub Actions" },
-          "vercel": { "title": "Vercel", "sub": "GitHub Actions" }
+          "staff": {
+            "title": "Shop staff",
+            "sub": "POS"
+          },
+          "sellers": {
+            "title": "Sellers",
+            "sub": "Web"
+          },
+          "buyers": {
+            "title": "Buyers",
+            "sub": "Web, multilingual"
+          },
+          "flow": {
+            "title": "SLMarket Flow",
+            "sub": "Laravel · Vue · Inertia"
+          },
+          "market": {
+            "title": "Marketplace",
+            "sub": "Next.js · TypeScript"
+          },
+          "mysql": {
+            "title": "MySQL",
+            "sub": "POS data"
+          },
+          "pg": {
+            "title": "PostgreSQL",
+            "sub": "Prisma"
+          },
+          "redis": {
+            "title": "Redis",
+            "sub": "Cache"
+          },
+          "cdn": {
+            "title": "Cloudinary",
+            "sub": "Media"
+          },
+          "cpanel": {
+            "title": "cPanel",
+            "sub": "GitHub Actions"
+          },
+          "vercel": {
+            "title": "Vercel",
+            "sub": "GitHub Actions"
+          }
         }
       }
     },
@@ -249,15 +287,41 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "Users", "frontend": "Frontend", "backend": "Backend", "services": "Services" },
+        "rows": {
+          "users": "Users",
+          "frontend": "Frontend",
+          "backend": "Backend",
+          "services": "Services"
+        },
         "nodes": {
-          "biz": { "title": "Businesses", "sub": "Chat and billing" },
-          "team": { "title": "Internal team", "sub": "Dashboard" },
-          "web": { "title": "Next.js app", "sub": "TypeScript" },
-          "api": { "title": "Express.js API", "sub": "Payments and logic" },
-          "ai": { "title": "AI chatbots", "sub": "LLM workflows" },
-          "stripe": { "title": "Stripe", "sub": "Billing, webhooks" },
-          "db": { "title": "Database", "sub": "Payment records" }
+          "biz": {
+            "title": "Businesses",
+            "sub": "Chat and billing"
+          },
+          "team": {
+            "title": "Internal team",
+            "sub": "Dashboard"
+          },
+          "web": {
+            "title": "Next.js app",
+            "sub": "TypeScript"
+          },
+          "api": {
+            "title": "Express.js API",
+            "sub": "Payments and logic"
+          },
+          "ai": {
+            "title": "AI chatbots",
+            "sub": "LLM workflows"
+          },
+          "stripe": {
+            "title": "Stripe",
+            "sub": "Billing, webhooks"
+          },
+          "db": {
+            "title": "Database",
+            "sub": "Payment records"
+          }
         }
       }
     },
@@ -323,13 +387,32 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "Users", "app": "App", "aiData": "AI and data" },
+        "rows": {
+          "users": "Users",
+          "app": "App",
+          "aiData": "AI and data"
+        },
         "nodes": {
-          "cand": { "title": "Candidates", "sub": "Web and microphone" },
-          "next": { "title": "Next.js app", "sub": "TypeScript · API routes" },
-          "groq": { "title": "Groq LLM", "sub": "CV and feedback" },
-          "whisper": { "title": "Whisper", "sub": "Speech to text" },
-          "pg": { "title": "PostgreSQL", "sub": "Prisma" }
+          "cand": {
+            "title": "Candidates",
+            "sub": "Web and microphone"
+          },
+          "next": {
+            "title": "Next.js app",
+            "sub": "TypeScript · API routes"
+          },
+          "groq": {
+            "title": "Groq LLM",
+            "sub": "CV and feedback"
+          },
+          "whisper": {
+            "title": "Whisper",
+            "sub": "Speech to text"
+          },
+          "pg": {
+            "title": "PostgreSQL",
+            "sub": "Prisma"
+          }
         }
       }
     },
@@ -395,12 +478,29 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "Users", "channel": "Channel", "service": "Service", "ai": "AI" },
+        "rows": {
+          "users": "Users",
+          "channel": "Channel",
+          "service": "Service",
+          "ai": "AI"
+        },
         "nodes": {
-          "cust": { "title": "Customers", "sub": "WhatsApp" },
-          "twilio": { "title": "Twilio", "sub": "WhatsApp API" },
-          "py": { "title": "Python service", "sub": "Webhook and logic" },
-          "llm": { "title": "LLM API", "sub": "Intent and replies" }
+          "cust": {
+            "title": "Customers",
+            "sub": "WhatsApp"
+          },
+          "twilio": {
+            "title": "Twilio",
+            "sub": "WhatsApp API"
+          },
+          "py": {
+            "title": "Python service",
+            "sub": "Webhook and logic"
+          },
+          "llm": {
+            "title": "LLM API",
+            "sub": "Intent and replies"
+          }
         }
       }
     }
@@ -503,9 +603,18 @@
     "title": "My stack, by depth",
     "description": "Grouped by how I've used each tool, not by self-rated percentages.",
     "tiers": {
-      "core": { "title": "Core", "note": "Used in production, recently and in depth" },
-      "working": { "title": "Working", "note": "Shipped with it; comfortable picking it up again" },
-      "familiar": { "title": "Familiar", "note": "Used before; would need a short ramp-up" }
+      "core": {
+        "title": "Core",
+        "note": "Used in production, recently and in depth"
+      },
+      "working": {
+        "title": "Working",
+        "note": "Shipped with it; comfortable picking it up again"
+      },
+      "familiar": {
+        "title": "Familiar",
+        "note": "Used before; would need a short ramp-up"
+      }
     },
     "items": {
       "restApi": "REST API design",

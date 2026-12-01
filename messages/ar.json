@@ -169,19 +169,57 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "المستخدمون", "apps": "التطبيقات", "data": "البيانات", "delivery": "النشر" },
+        "rows": {
+          "users": "المستخدمون",
+          "apps": "التطبيقات",
+          "data": "البيانات",
+          "delivery": "النشر"
+        },
         "nodes": {
-          "staff": { "title": "موظفو المتجر", "sub": "نقطة البيع" },
-          "sellers": { "title": "البائعون", "sub": "الويب" },
-          "buyers": { "title": "المشترون", "sub": "الويب، عدة لغات" },
-          "flow": { "title": "SLMarket Flow", "sub": "Laravel · Vue · Inertia" },
-          "market": { "title": "السوق الإلكتروني", "sub": "Next.js · TypeScript" },
-          "mysql": { "title": "MySQL", "sub": "بيانات البيع" },
-          "pg": { "title": "PostgreSQL", "sub": "Prisma" },
-          "redis": { "title": "Redis", "sub": "تخزين مؤقت" },
-          "cdn": { "title": "Cloudinary", "sub": "الوسائط" },
-          "cpanel": { "title": "cPanel", "sub": "GitHub Actions" },
-          "vercel": { "title": "Vercel", "sub": "GitHub Actions" }
+          "staff": {
+            "title": "موظفو المتجر",
+            "sub": "نقطة البيع"
+          },
+          "sellers": {
+            "title": "البائعون",
+            "sub": "الويب"
+          },
+          "buyers": {
+            "title": "المشترون",
+            "sub": "الويب، عدة لغات"
+          },
+          "flow": {
+            "title": "SLMarket Flow",
+            "sub": "Laravel · Vue · Inertia"
+          },
+          "market": {
+            "title": "السوق الإلكتروني",
+            "sub": "Next.js · TypeScript"
+          },
+          "mysql": {
+            "title": "MySQL",
+            "sub": "بيانات البيع"
+          },
+          "pg": {
+            "title": "PostgreSQL",
+            "sub": "Prisma"
+          },
+          "redis": {
+            "title": "Redis",
+            "sub": "تخزين مؤقت"
+          },
+          "cdn": {
+            "title": "Cloudinary",
+            "sub": "الوسائط"
+          },
+          "cpanel": {
+            "title": "cPanel",
+            "sub": "GitHub Actions"
+          },
+          "vercel": {
+            "title": "Vercel",
+            "sub": "GitHub Actions"
+          }
         }
       }
     },
@@ -249,15 +287,41 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "المستخدمون", "frontend": "الواجهة الأمامية", "backend": "الواجهة الخلفية", "services": "الخدمات" },
+        "rows": {
+          "users": "المستخدمون",
+          "frontend": "الواجهة الأمامية",
+          "backend": "الواجهة الخلفية",
+          "services": "الخدمات"
+        },
         "nodes": {
-          "biz": { "title": "الشركات", "sub": "الدردشة والفوترة" },
-          "team": { "title": "الفريق الداخلي", "sub": "لوحة التحكم" },
-          "web": { "title": "تطبيق Next.js", "sub": "TypeScript" },
-          "api": { "title": "Express.js API", "sub": "المدفوعات والمنطق" },
-          "ai": { "title": "روبوتات الدردشة", "sub": "مسارات LLM" },
-          "stripe": { "title": "Stripe", "sub": "الفوترة وWebhooks" },
-          "db": { "title": "قاعدة البيانات", "sub": "سجلات الدفع" }
+          "biz": {
+            "title": "الشركات",
+            "sub": "الدردشة والفوترة"
+          },
+          "team": {
+            "title": "الفريق الداخلي",
+            "sub": "لوحة التحكم"
+          },
+          "web": {
+            "title": "تطبيق Next.js",
+            "sub": "TypeScript"
+          },
+          "api": {
+            "title": "Express.js API",
+            "sub": "المدفوعات والمنطق"
+          },
+          "ai": {
+            "title": "روبوتات الدردشة",
+            "sub": "مسارات LLM"
+          },
+          "stripe": {
+            "title": "Stripe",
+            "sub": "الفوترة وWebhooks"
+          },
+          "db": {
+            "title": "قاعدة البيانات",
+            "sub": "سجلات الدفع"
+          }
         }
       }
     },
@@ -323,13 +387,32 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "المستخدمون", "app": "التطبيق", "aiData": "الذكاء الاصطناعي والبيانات" },
+        "rows": {
+          "users": "المستخدمون",
+          "app": "التطبيق",
+          "aiData": "الذكاء الاصطناعي والبيانات"
+        },
         "nodes": {
-          "cand": { "title": "المرشحون", "sub": "الويب والميكروفون" },
-          "next": { "title": "تطبيق Next.js", "sub": "TypeScript · API routes" },
-          "groq": { "title": "Groq LLM", "sub": "السيرة والملاحظات" },
-          "whisper": { "title": "Whisper", "sub": "تحويل الكلام إلى نص" },
-          "pg": { "title": "PostgreSQL", "sub": "Prisma" }
+          "cand": {
+            "title": "المرشحون",
+            "sub": "الويب والميكروفون"
+          },
+          "next": {
+            "title": "تطبيق Next.js",
+            "sub": "TypeScript · API routes"
+          },
+          "groq": {
+            "title": "Groq LLM",
+            "sub": "السيرة والملاحظات"
+          },
+          "whisper": {
+            "title": "Whisper",
+            "sub": "تحويل الكلام إلى نص"
+          },
+          "pg": {
+            "title": "PostgreSQL",
+            "sub": "Prisma"
+          }
         }
       }
     },
@@ -395,12 +478,29 @@
         ]
       },
       "architecture": {
-        "rows": { "users": "المستخدمون", "channel": "القناة", "service": "الخدمة", "ai": "الذكاء الاصطناعي" },
+        "rows": {
+          "users": "المستخدمون",
+          "channel": "القناة",
+          "service": "الخدمة",
+          "ai": "الذكاء الاصطناعي"
+        },
         "nodes": {
-          "cust": { "title": "العملاء", "sub": "WhatsApp" },
-          "twilio": { "title": "Twilio", "sub": "WhatsApp API" },
-          "py": { "title": "خدمة Python", "sub": "Webhook والمنطق" },
-          "llm": { "title": "LLM API", "sub": "فهم الرسائل والردود" }
+          "cust": {
+            "title": "العملاء",
+            "sub": "WhatsApp"
+          },
+          "twilio": {
+            "title": "Twilio",
+            "sub": "WhatsApp API"
+          },
+          "py": {
+            "title": "خدمة Python",
+            "sub": "Webhook والمنطق"
+          },
+          "llm": {
+            "title": "LLM API",
+            "sub": "فهم الرسائل والردود"
+          }
         }
       }
     }
@@ -503,9 +603,18 @@
     "title": "التقنيات التي أعمل بها، حسب العمق",
     "description": "مصنفة حسب طريقة استخدامي لكل أداة، وليس بنسب تقييم ذاتي.",
     "tiers": {
-      "core": { "title": "أساسية", "note": "أستخدمها في بيئة التشغيل، حديثاً وبعمق" },
-      "working": { "title": "عملية", "note": "أطلقت بها منتجات، وأعود إليها بسهولة" },
-      "familiar": { "title": "مألوفة", "note": "استخدمتها سابقاً، وأحتاج إلى وقت قصير للتمكن منها" }
+      "core": {
+        "title": "أساسية",
+        "note": "أستخدمها في بيئة التشغيل، حديثاً وبعمق"
+      },
+      "working": {
+        "title": "عملية",
+        "note": "أطلقت بها منتجات، وأعود إليها بسهولة"
+      },
+      "familiar": {
+        "title": "مألوفة",
+        "note": "استخدمتها سابقاً، وأحتاج إلى وقت قصير للتمكن منها"
+      }
     },
     "items": {
       "restApi": "تصميم REST API",
