@@ -113,17 +113,23 @@ const diagrams: Record<DiagramKey, DiagramSpec> = {
 
 const W = 800;
 const H = 500;
-const PAD = 40;
-const GAP = 28;
-const NODE_H = 84;
+// Labels must stay legible when the 800-unit cover is shown about 500px wide on a card (about 13px text).
+const PAD = 28;
+const GAP = 20;
+const NODE_H = 104;
+const FONT = 20;
 
 /** Splits a label into at most two lines near the middle when it is too long for the box. */
 function wrap(label: string, maxChars: number) {
-  if (label.length <= maxChars || !label.includes(" ")) return [label];
+  if (label.length <= maxChars) return [label];
+  // Break at the space or hyphen nearest the middle; a hyphen stays at the end of the first line.
   const mid = label.length / 2;
   let best = -1;
-  for (let i = 0; i < label.length; i++) if (label[i] === " " && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
-  return [label.slice(0, best), label.slice(best + 1)];
+  for (let i = 0; i < label.length; i++) {
+    if ((label[i] === " " || label[i] === "-") && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  }
+  if (best < 0) return [label];
+  return label[best] === "-" ? [label.slice(0, best + 1), label.slice(best + 1)] : [label.slice(0, best), label.slice(best + 1)];
 }
 
 /** Original flow diagram as inline SVG. Mirrored in RTL so the flow reads in the page's direction. */
@@ -133,13 +139,13 @@ export function FlowDiagram({ diagram, className }: { diagram: DiagramKey; class
   const copy = catalog(locale).covers[diagram] as { title: string; nodes: Record<string, string>; lanes?: Record<string, string> };
   const spec = diagrams[diagram];
   const w = (W - PAD * 2 - GAP * (spec.cols - 1)) / spec.cols;
-  const rowY = (row: number) => (spec.rows === 1 ? 230 : row === 0 ? 150 : 320);
+  const rowY = (row: number) => (spec.rows === 1 ? 220 : row === 0 ? 132 : 318);
   const colX = (col: number) => {
     const x = PAD + col * (w + GAP);
     return rtl ? W - x - w : x;
   };
   const box = new Map(spec.nodes.map((n) => [n.id, { x: colX(n.col), y: rowY(n.row), ...n }]));
-  const maxChars = Math.floor(w / 8.6);
+  const maxChars = Math.floor((w - 14) / (FONT * 0.56));
   const marker = `cover-arrow-${diagram}`;
   const title = copy.title;
 
@@ -155,12 +161,12 @@ export function FlowDiagram({ diagram, className }: { diagram: DiagramKey; class
       </defs>
       <rect width={W} height={H} fill={C.bg} />
       <rect width={W} height={H} fill={`url(#grid-${diagram})`} />
-      <text x={rtl ? W - PAD : PAD} y={62} fill={C.muted} fontSize="20" fontWeight="500">
+      <text x={rtl ? W - PAD : PAD} y={58} fill={C.muted} fontSize="24" fontWeight="500">
         {title}
       </text>
 
       {spec.lanes?.map((lane, i) => (
-        <text key={lane} x={rtl ? W - PAD : PAD} y={rowY(i) - 14} fill={C.muted} fontSize="14">
+        <text key={lane} x={rtl ? W - PAD : PAD} y={rowY(i) - 14} fill={C.muted} fontSize="18">
           {copy.lanes?.[lane]}
         </text>
       ))}
@@ -194,9 +200,9 @@ export function FlowDiagram({ diagram, className }: { diagram: DiagramKey; class
         return (
           <g key={n.id}>
             <rect x={b.x} y={b.y} width={w} height={NODE_H} rx="10" fill={C.node} stroke={n.accent ? C.accent : C.stroke} strokeWidth={n.accent ? 1.5 : 1} />
-            <text x={b.x + w / 2} y={cy - (lines.length - 1) * 10 + 5} textAnchor="middle" fill={C.fg} fontSize="16" fontWeight="500">
+            <text x={b.x + w / 2} y={cy - (lines.length - 1) * 13 + 7} textAnchor="middle" fill={C.fg} fontSize={FONT} fontWeight="500">
               {lines.map((line, i) => (
-                <tspan key={i} x={b.x + w / 2} dy={i === 0 ? 0 : 20}>
+                <tspan key={i} x={b.x + w / 2} dy={i === 0 ? 0 : 26}>
                   {line}
                 </tspan>
               ))}
@@ -256,7 +262,12 @@ function CodeCover({ project }: { project: Project }) {
   return (
     <Surface className="flex items-center p-[7%]">
       {/* Code reads left to right in both languages. */}
-      <pre dir="ltr" className="w-full overflow-hidden font-mono text-[clamp(0.7rem,2.1cqw,1rem)] leading-relaxed whitespace-pre-wrap" style={{ color: C.fg }}>
+      <pre
+        dir="ltr"
+        className="w-full overflow-hidden text-[clamp(0.75rem,2.3cqw,1.05rem)] leading-relaxed whitespace-pre-wrap"
+        // A monospace face on both pages (the Arabic page has no Latin mono font of its own).
+        style={{ color: C.fg, fontFamily: "var(--font-plex-mono, ui-monospace), ui-monospace, SFMono-Regular, Consolas, monospace" }}
+      >
         <span style={{ color: C.muted }}>{"// "}</span>
         <bdi style={{ color: C.muted }}>{comment}</bdi>
         {"\n"}
