@@ -1,21 +1,23 @@
 import { ArrowUp } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/ui/logo";
 import { SocialLinks } from "@/components/ui/social-links";
 import { LocaleLink } from "@/i18n/link";
-import { nav } from "@/lib/site";
+import { LOCATION_STATUS, nav } from "@/lib/site";
+import type { Locale } from "@/i18n/routing";
 
 /** Minimal: the same five links as the header (no dead ends), the contact icons, and the year. */
 export function SiteFooter() {
   const t = useTranslations("footer");
   const common = useTranslations("common");
   const navT = useTranslations("nav");
+  const locale = useLocale() as Locale;
   return (
     <footer id="site-footer" className="border-t border-line">
       <div className="container-page flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
           <Logo />
-          <p className="text-sm text-muted">{common("locationLine")}</p>
+          <p className="text-sm text-muted">{common("locationLine", { location: LOCATION_STATUS[locale] })}</p>
         </div>
         <nav aria-label={navT("footerAria")}>
           <ul className="flex flex-wrap gap-x-1">

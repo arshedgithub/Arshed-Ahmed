@@ -5,7 +5,9 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { Section, SectionHeading, TodoMark } from "@/components/ui/primitives";
 import { catalog } from "@/i18n/messages";
 import { cvFor } from "@/lib/cv";
-import { contactEmail, site } from "@/lib/site";
+import type { Locale } from "@/i18n/routing";
+import { AVAILABILITY, VISA_STATUS, contactEmail, site, whatsappLink } from "@/lib/site";
+import { buttonClasses } from "@/components/ui/button";
 import { SHOW_TODO, isTodo } from "@/lib/todo";
 import { LazyContactForm } from "./lazy-contact-form";
 
@@ -27,23 +29,25 @@ function contactEndpoint() {
 export function Contact() {
   const t = useTranslations("contact");
   const common = useTranslations("common");
-  const locale = useLocale();
-  const { replyValue, replyNote } = catalog(locale).contact;
+  const locale = useLocale() as Locale;
+  const { replyValue, replyNote, whatsappMessage } = catalog(locale).contact;
+  const whatsapp = whatsappLink(whatsappMessage);
   const cv = cvFor(locale);
 
-  // Placeholder facts (reply time until it is set) are left out of production builds entirely.
+  // Visa and notice come from site.ts and render nothing while unset. Placeholder facts (reply time until it is
+  // set) are left out of production builds entirely.
   const facts = (
     [
-      { key: "notice", value: t("noticeValue"), Icon: CalendarCheck },
-      { key: "visa", value: t("visaValue"), Icon: Plane },
+      { key: "visa", value: VISA_STATUS?.[locale] ?? "", Icon: Plane },
+      { key: "notice", value: AVAILABILITY?.[locale] ?? "", Icon: CalendarCheck },
       { key: "location", value: t("locationValue"), Icon: MapPin },
       { key: "reply", value: replyValue as string, Icon: Clock },
     ] as const
-  ).filter((f) => SHOW_TODO || !isTodo(f.value));
+  ).filter((f) => f.value !== "" && (SHOW_TODO || !isTodo(f.value)));
 
   const channels = [
+    { key: "whatsapp", value: site.phoneDisplay, href: whatsapp, Icon: WhatsAppIcon },
     { key: "email", value: contactEmail, href: `mailto:${contactEmail}`, Icon: Mail },
-    { key: "whatsapp", value: site.phoneDisplay, href: site.whatsappUrl, Icon: WhatsAppIcon },
     { key: "linkedin", value: site.linkedinUrl.replace(/^https?:\/\/(www\.)?/, ""), href: site.linkedinUrl, Icon: LinkedInIcon },
     { key: "github", value: `github.com/${site.githubHandle}`, href: site.githubUrl, Icon: GitHubIcon },
   ] as const;
@@ -69,7 +73,19 @@ export function Contact() {
           </dl>
           {replyNote && <p className="mt-3 text-sm text-muted">{replyNote}</p>}
 
-          <ul className="mt-8 grid gap-1">
+          {/* WhatsApp is the primary contact action: one tap, with a prefilled first message in the page's language. */}
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses("primary", "mt-8 w-full gap-2 sm:w-auto")}
+          >
+            <WhatsAppIcon size={18} />
+            {t("whatsappCta")}
+            <span className="sr-only">{common("externalLabel", { label: "" }).trim()}</span>
+          </a>
+
+          <ul className="mt-6 grid gap-1">
             {channels.map(({ key, value, href, Icon }) => (
               <li key={key} className="flex min-w-0 items-center gap-2">
                 <a

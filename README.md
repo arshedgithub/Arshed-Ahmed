@@ -21,10 +21,23 @@ npm run images:photo     # rebuild portrait crops from public/images/me-cutout.p
 Next.js 16.4.3 stops every other `next build` to print a security advisory; running the build again continues.
 Upgrade Next.js to clear it (see TODO_CONTENT.md).
 
-## Content you still need to supply
+## TODO (needs your input)
 
-See **[TODO_CONTENT.md](TODO_CONTENT.md)**: metrics, dates, screenshots, certificate links, reply time, domain email,
-Arabic CV and the drafts to confirm.
+Nothing below appears on the site as a fake value: unset constants render nothing, and `TODO_` placeholders are left
+out of production builds. Details, file names and exact keys are in **[TODO_CONTENT.md](TODO_CONTENT.md)**.
+
+- [ ] **Visa status**: `VISA_STATUS` in `src/lib/site.ts` (now "UAE visit visa", as you told me). Set it to `null` to
+      hide the line in Contact and About.
+- [ ] **Certificate verification URLs** (`certifications[].verifyUrl`) and the Jenkins and Docker issuer.
+- [ ] **A fourth proof cell**: only once you confirm one (`proof` in `site.ts`; candidate: "20+ final-year projects
+      mentored").
+- [ ] **"Work with me" wording** (`services` in both `messages/*.json`): confirm the three offers and their bullet points.
+- [ ] **Marketplace launch month** (`statuses[1].date` on SLMarket, `YYYY-MM`); the pill then reads "Coming soon · Mar 2027".
+- [ ] **Marketplace preview image**: see "Project screenshots" below.
+- [ ] Project metrics, timelines and team sizes; reply-time promise; domain email; Arabic CV PDF.
+- [ ] Skill tiers, including where Redux Toolkit, Zustand, React Testing Library and Material UI belong (now: Working).
+- [ ] PageSpeed Insights on a Vercel preview URL (needs a pushed branch).
+- [ ] Upgrade Next.js 16.4.3 (`next build` reports a security advisory).
 
 Placeholders are values that start with `TODO_` (`src/lib/todo.ts`). Production builds leave them out entirely, so the
 live site never shows a made-up value or a marker. `npm run dev`, or any build with `NEXT_PUBLIC_SHOW_TODO=1`, shows
@@ -58,7 +71,9 @@ The target is chosen at build time with `DEPLOY_TARGET` (see `next.config.ts`).
    Without both `RESEND_API_KEY` and `CONTACT_FROM_EMAIL`, the route answers 503 and the form shows its error state.
 3. The contact route has a honeypot and a per-IP limit of 5 messages per 10 minutes. The limit is in memory, so it is per
    server instance; for a hard limit add a Vercel Firewall rate-limit rule on `/api/contact` (or Cloudflare Turnstile).
-4. Security headers are set in `next.config.ts` (`headers()`), because Vercel ignores `public/_headers`.
+4. Security headers are set in `next.config.ts` (`headers()`), because Vercel ignores `public/_headers`. The
+   Content-Security-Policy ships as **Report-Only**: open the deployed site, check the console for CSP reports, then
+   rename the header to `Content-Security-Policy` in both places. `frame-ancestors 'none'` is already enforced.
 
 ### Canonical host
 
@@ -93,7 +108,7 @@ Redirect from `arshedahmed.com` to `www.arshedahmed.com` (301).
 | Client-only code | `ui/theme-toggle`, `ui/mobile-menu`, `ui/language-switcher`, `ui/locale-hint`, `ui/copy-button`, `sections/*contact-form*` |
 | SEO (metadata, JSON-LD, OG images, sitemap, robots) | `src/lib/metadata.ts`, `src/components/seo/`, `src/app/og-image.png/route.tsx` (home), `public/images/og/ar/` (Arabic), `src/app/projects/[slug]/og-image.png/route.tsx` (case studies), `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Icons and manifest | `src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`, `public/icons/`, `src/app/manifest.ts` |
-| Sitemap `lastmod` | last git commit touching each page's sources (`src/lib/last-modified.ts`); omitted if git is unavailable |
+| Sitemap `lastmod` | `CONTENT_UPDATED` in `src/lib/site.ts`: bump a page's date when you change its wording or facts |
 
 Client components take their strings as props from server components. There is no `NextIntlClientProvider`, so the
 browser never downloads the catalogs or the ICU formatter.
@@ -109,10 +124,15 @@ browser never downloads the catalogs or the ICU formatter.
 ### Project statuses
 
 Only claims that are true. `live` (green) needs a product that real users use today; `dev` (amber) can carry a launch
-month; `client` (grey) is company work; `prototype` (grey). SLMarket Flow is live; the slmarket.lk marketplace is in
-development.
+month; `soon` (amber, "Coming soon") is reachable but not launched; `client` (grey) is company work; `prototype` (grey).
+SLMarket Flow is live; the slmarket.lk marketplace is "Coming soon" and linked as a pre-launch preview.
 
 ### Project screenshots
+
+**Marketplace (pre-launch) image:** use a 1280x800 screenshot of the current slmarket.lk preview, saved as
+`public/images/projects/slmarket/marketplace-home.webp`. It is shown inside the browser frame with its alt text
+("SLMarket marketplace home page…"); the amber "Coming soon" pill on the card already tells people it isn't launched,
+so no extra badge on the image is needed. Use placeholder or demo listings, not real sellers' data.
 
 Cards and case studies show a labelled, data-free schematic until real images exist. Drop WebP files with the exact names
 listed in TODO_CONTENT.md into `public/images/projects/<slug>/` and rebuild; they are picked up automatically
@@ -132,8 +152,11 @@ its own route tree with its own root layout, which is also what makes `<html lan
 
 - The header switcher is visible at every width, names each language in its own script ("English" / "العربية"), keeps
   the current page and section, and saves the choice in `localStorage`.
-- Nobody is ever redirected, by IP or by browser language. If a saved choice differs from the page someone opens (e.g.
-  a shared link), a small dismissible toast offers the equivalent page (`src/components/ui/locale-hint.tsx`).
+- Nobody is ever redirected, by IP or by browser language. A small dismissible bar offers the equivalent page when a
+  saved choice differs from the page someone opens (e.g. a shared link), or, with no saved choice, when the browser
+  language is Arabic on an English page (`src/components/ui/locale-hint.tsx`).
+- Arabic copy says "متواجد" (present in), not "مقيم" (resident), because "مقيم" implies a residence visa
+  (`LOCATION_STATUS_AR` in `site.ts`).
 - Add the Arabic CV as `public/Arshed-Ahmed-CV-ar.pdf` and rebuild; `/ar` links to it automatically (`src/lib/cv.ts`).
   Until then every Arabic CV link is labelled as the English PDF.
 - Arabic OG images are committed PNGs in `public/images/og/ar/`, because `next/og` cannot shape Arabic. After changing

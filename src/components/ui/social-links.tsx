@@ -1,19 +1,24 @@
 import { Mail } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { contactEmail, site } from "@/lib/site";
+import { useLocale, useTranslations } from "next-intl";
+import { catalog } from "@/i18n/messages";
+import type { Locale } from "@/i18n/routing";
+import { contactEmail, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./brand-icons";
 
-export const socials = [
-  { key: "email", href: `mailto:${contactEmail}`, Icon: Mail },
-  { key: "whatsapp", href: site.whatsappUrl, Icon: WhatsAppIcon },
-  { key: "linkedin", href: site.linkedinUrl, Icon: LinkedInIcon },
-  { key: "github", href: site.githubUrl, Icon: GitHubIcon },
-] as const;
-
-/** Icon-only contact links: 44px targets, each with a localized accessible name and a tooltip. */
+/**
+ * Icon-only contact links: 44px targets, each with a localized accessible name and a tooltip.
+ * WhatsApp comes first (the primary contact channel) and opens with a prefilled message in the page's language.
+ */
 export function SocialLinks({ className, ariaLabel }: { className?: string; ariaLabel?: string }) {
   const t = useTranslations("common");
+  const locale = useLocale() as Locale;
+  const socials = [
+    { key: "whatsapp", href: whatsappLink(catalog(locale).contact.whatsappMessage), Icon: WhatsAppIcon },
+    { key: "email", href: `mailto:${contactEmail}`, Icon: Mail },
+    { key: "linkedin", href: site.linkedinUrl, Icon: LinkedInIcon },
+    { key: "github", href: site.githubUrl, Icon: GitHubIcon },
+  ] as const;
   return (
     <ul className={cn("flex items-center gap-1", className)} aria-label={ariaLabel}>
       {socials.map(({ key, href, Icon }) => {

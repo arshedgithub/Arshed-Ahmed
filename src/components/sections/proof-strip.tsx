@@ -2,28 +2,23 @@ import { useTranslations } from "next-intl";
 import { proof } from "@/lib/site";
 
 /**
- * Four defensible facts. Values are final text in the HTML (no count-up), so crawlers, screen readers,
- * print and reduced-motion visitors all read the real number.
+ * Defensible facts only, as final text in the HTML. There is deliberately no count-up: the numbers are short, and
+ * an animation from 0 would show wrong values to crawlers, screen readers, print and reduced-motion visitors.
+ * Phones: one row per fact (number beside its label). From sm: one column per fact.
  */
 export function ProofStrip() {
   const t = useTranslations("proof");
   return (
     <section aria-label={t("aria")} className="border-t border-line">
       <div className="container-page">
-        <dl className="grid grid-cols-2 lg:grid-cols-4">
-          {proof.map((item, i) => (
+        <dl className="grid sm:grid-cols-3">
+          {proof.map((item) => (
             <div
               key={item.key}
-              className={[
-                "flex flex-col-reverse justify-end gap-1.5 border-line py-6 md:py-8",
-                // Hairline dividers: a 2x2 grid on phones and tablets, one row from lg.
-                i % 2 === 0 ? "pe-4 max-lg:border-e" : "ps-4",
-                i < 2 ? "max-lg:border-b" : "",
-                "lg:px-6 lg:first:ps-0 lg:[&:not(:last-child)]:border-e",
-              ].join(" ")}
+              className="flex items-baseline gap-4 border-b border-line py-4 last:border-b-0 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-1.5 sm:border-b-0 sm:py-8 sm:pe-6 sm:not-last:border-e sm:not-first:ps-6"
             >
               <dt className="text-sm leading-snug text-muted">{t(item.key)}</dt>
-              <dd className="font-mono text-3xl font-medium tracking-tight text-fg md:text-4xl">
+              <dd className="order-first min-w-16 font-mono text-3xl font-medium text-fg sm:order-none md:text-4xl">
                 {/* Isolated LTR so "200+" never renders as "+200" on the Arabic page. */}
                 <bdi dir="ltr">{item.value}</bdi>
               </dd>

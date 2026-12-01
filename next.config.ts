@@ -5,6 +5,25 @@ import createNextIntlPlugin from "next-intl/plugin";
 // Anything else (default) builds for Vercel / a Node server.
 const isStaticExport = process.env.DEPLOY_TARGET === "static";
 
+/**
+ * Content-Security-Policy, shipped as Report-Only first: browsers log violations to the console but block nothing.
+ * Once a deploy shows no reports, rename the header to Content-Security-Policy (keep public/_headers in sync).
+ * 'unsafe-inline' for scripts covers the inline theme script and Next.js's inline bootstrap; a nonce would make the
+ * static pages dynamic. Formspree is allowed for the static-export contact form.
+ */
+const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self' https://formspree.io",
+  "form-action 'self' https://formspree.io",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   // Cache Components is off: the site is fully static, and `output: "export"` requires
   // `dynamic = "force-static"` on sitemap/robots, which Cache Components does not allow.
@@ -40,7 +59,10 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          // Enforced now: nobody may frame the site. In the Report-Only policy it would only be reported.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "Content-Security-Policy-Report-Only", value: CSP_REPORT_ONLY },
         ],
       },
     ];

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { localePath, routing } from "@/i18n/routing";
-import { homeSources, lastModified, projectSources } from "@/lib/last-modified";
-import { projects, site } from "@/lib/site";
+import { CONTENT_UPDATED, projects, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -24,10 +23,11 @@ function localizedEntries(path: string, entry: Omit<MetadataRoute.Sitemap[number
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...localizedEntries("/", { lastModified: lastModified(...homeSources), changeFrequency: "monthly", priority: 1 }),
+    ...localizedEntries("/", { lastModified: CONTENT_UPDATED.home, changeFrequency: "monthly", priority: 1 }),
     ...projects.flatMap((p) =>
       localizedEntries(`/projects/${p.slug}`, {
-        lastModified: lastModified(...projectSources(p.slug)),
+        // Each page's own content-updated date (site.ts), not the last commit to shared files.
+        lastModified: CONTENT_UPDATED.projects[p.slug],
         changeFrequency: "monthly",
         priority: 0.8,
       }),

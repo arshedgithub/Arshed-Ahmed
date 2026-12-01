@@ -5,6 +5,8 @@ import { isTodo } from "./todo";
 
 export type ArchitectureNode = { id: string; title: string; sub: string };
 export type Architecture = {
+  /** Full-sentence description per locale (messages: projects.<slug>.architecture.alt), used as the SVG <desc>. */
+  alt: string;
   rows: { label: string; nodes: ArchitectureNode[] }[];
   edges: [from: string, to: string][];
 };
@@ -81,6 +83,7 @@ function localize(facts: ProjectFacts, locale: Locale): Project {
     })),
     schematic: facts.schematic,
     architecture: {
+      alt: copy.architecture.alt,
       rows: facts.architecture.rows.map((row) => ({
         label: (copy.architecture.rows as Record<string, string>)[row.id],
         nodes: row.nodes.map((id) => ({ id, ...(copy.architecture.nodes as Record<string, { title: string; sub: string }>)[id] })),

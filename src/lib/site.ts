@@ -15,6 +15,36 @@ export const ACADEMY_NAME = "Solitrium Academy";
 export const SLMARKET_START_ISO = "2026-07";
 
 /**
+ * Work authorisation and notice, shown in Contact (and About) as "Visa status: … · Notice period: …".
+ * Set a value to null to hide that line entirely; nothing renders until it is filled.
+ */
+export const VISA_STATUS: { en: string; ar: string } | null = { en: "UAE visit visa", ar: "تأشيرة زيارة للإمارات" };
+export const AVAILABILITY: { en: string; ar: string } | null = { en: "Immediate", ar: "فوراً" };
+
+/**
+ * How the Arabic page describes where Arshed is. "متواجد" (present in) rather than "مقيم" (resident), because
+ * "مقيم" implies a residence visa.
+ */
+export const LOCATION_STATUS_AR = "متواجد في الإمارات";
+
+/** The location phrase in the footer line, per locale. */
+export const LOCATION_STATUS = { en: "Based in Abu Dhabi", ar: LOCATION_STATUS_AR } as const;
+
+/**
+ * Content-updated dates for the sitemap's lastmod (YYYY-MM-DD). Bump the date of the page whose wording or facts
+ * you change; shared code changes do not count.
+ */
+export const CONTENT_UPDATED = {
+  home: "2026-12-01",
+  projects: {
+    slmarket: "2026-12-01",
+    "ai-business-support-saas": "2026-12-01",
+    "ai-cv-builder": "2026-12-01",
+    "whatsapp-ai-order-bot": "2026-12-01",
+  } as Record<string, string>,
+};
+
+/**
  * "system": first visit follows the OS light/dark preference (dark when unknown).
  * "dark": first visit is always dark; the toggle still persists the visitor's choice.
  */
@@ -31,6 +61,8 @@ export const site = {
   phoneDisplay: "+971 56 428 9291",
   phoneE164: "+971564289291",
   whatsappUrl: "https://wa.me/971564289291",
+  /** WhatsApp number for wa.me links with a prefilled message (see whatsappLink). */
+  whatsappNumber: "971564289291",
   githubUrl: "https://github.com/arshedgithub",
   githubHandle: "arshedgithub",
   linkedinUrl: LINKEDIN_URL,
@@ -43,6 +75,18 @@ export const site = {
 
 /** The address shown and linked everywhere: the domain address once it is set, the Gmail address until then. */
 export const contactEmail: string = site.domainEmail.startsWith("TODO_") ? site.email : site.domainEmail;
+
+/** wa.me link with a prefilled first message (wording per locale in messages: contact.whatsappMessage). */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** "Work with me" offers. Wording per locale in messages: services.items.<key>. No prices on the site. */
+export const services = [
+  { key: "mvp", icon: "rocket" },
+  { key: "billing", icon: "card" },
+  { key: "whatsapp", icon: "chat" },
+] as const;
 
 /** Header and footer navigation. Five items at most (Hick's law). */
 export const nav = [
@@ -58,10 +102,10 @@ export const nav = [
  * Values are short and language-neutral; labels are in messages: proof.<key>.
  */
 export const proof = [
+  { key: "years", value: "4+" },
   { key: "transactions", value: "200+" },
   { key: "live", value: "1" },
-  { key: "mentored", value: "20+" },
-  { key: "since", value: "2022" },
+  // A fourth cell goes here only once Arshed confirms it (candidate: { key: "mentored", value: "20+" }).
 ] as const;
 
 /** Skills by depth. Tiers are a draft from the CV: confirm them (TODO_CONTENT.md). */
@@ -89,6 +133,10 @@ export const skillTiers = [
       "Laravel",
       "Vue.js",
       "Inertia.js",
+      "Redux Toolkit",
+      "Zustand",
+      "Material UI",
+      "React Testing Library",
       "MySQL",
       "MongoDB",
       "Redis",
@@ -177,7 +225,7 @@ export const knowsAbout = [
  * Status pill colours: live = green (only for products Arshed confirms are live), dev = amber,
  * client / prototype = grey. `date` is the launch month for "dev" (placeholder until confirmed).
  */
-export type StatusKind = "live" | "dev" | "client" | "prototype";
+export type StatusKind = "live" | "dev" | "soon" | "client" | "prototype";
 
 export type ProjectFacts = {
   slug: string;
@@ -195,7 +243,7 @@ export type ProjectFacts = {
   /** Keys into messages: projects.<slug>.proof. Only things that are true of the build. */
   proofChips: string[];
   /** Public links. `kind` picks the label: visit the live product, a demo video, or a staging demo. */
-  links: { key: string; href: string; kind: "live" | "demo" | "staging" | "github" }[];
+  links: { key: string; href: string; kind: "live" | "preview" | "demo" | "staging" | "github" }[];
   /**
    * Image slots in /public/images/projects/<slug>/: cover.webp plus <id>.webp per screenshot
    * (browser shots 1280x800, phone shots 390x845). Missing files render a labelled schematic instead.
@@ -215,7 +263,7 @@ export const projects: ProjectFacts[] = [
     slug: "slmarket",
     statuses: [
       { key: "flow", kind: "live" },
-      { key: "marketplace", kind: "dev", date: "TODO_DATE" },
+      { key: "marketplace", kind: "soon", date: "TODO_DATE" },
     ],
     solo: true,
     owner: "self",
@@ -232,7 +280,11 @@ export const projects: ProjectFacts[] = [
       },
     ],
     proofChips: ["ci", "tests", "rbac", "cache"],
-    links: [{ key: "flow", href: "https://flow.slmarket.lk", kind: "live" }],
+    links: [
+      { key: "flow", href: "https://flow.slmarket.lk", kind: "live" },
+      // Reachable but not launched: labelled as a pre-launch preview, never as live.
+      { key: "marketplace", href: "https://slmarket.lk", kind: "preview" },
+    ],
     screenshots: [
       { id: "flow-pos", device: "browser" },
       { id: "marketplace-home", device: "browser" },

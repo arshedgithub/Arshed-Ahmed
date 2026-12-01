@@ -1,14 +1,22 @@
 import { Sparkles } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Section, SectionHeading } from "@/components/ui/primitives";
-import { ACADEMY_NAME } from "@/lib/site";
+import type { Locale } from "@/i18n/routing";
+import { ACADEMY_NAME, AVAILABILITY, VISA_STATUS } from "@/lib/site";
 
-const facts = ["based", "visa", "notice", "nationality", "languages"] as const;
-
-/** Short, human, specific. The AI-tools note and "Arabic (basic)" stay: honesty is a trust signal. */
+/** Short, human, specific. The AI-tools note and the exact Arabic level stay: honesty is a trust signal. */
 export function About() {
   const t = useTranslations("about");
+  const locale = useLocale() as Locale;
+  // Visa and notice come from site.ts; a null constant hides its row.
+  const facts = [
+    { key: "based", value: t("facts.basedValue") },
+    { key: "visa", value: VISA_STATUS?.[locale] },
+    { key: "notice", value: AVAILABILITY?.[locale] },
+    { key: "nationality", value: t("facts.nationalityValue") },
+    { key: "languages", value: t("facts.languagesValue") },
+  ].filter((f): f is { key: "based" | "visa" | "notice" | "nationality" | "languages"; value: string } => Boolean(f.value));
   return (
     <Section id="about" labelledBy="about-title">
       <div className="grid gap-10 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-16">
@@ -34,10 +42,10 @@ export function About() {
           </p>
 
           <dl className="mt-8 grid border-t border-line sm:grid-cols-2">
-            {facts.map((key) => (
+            {facts.map(({ key, value }) => (
               <div key={key} className="flex flex-col gap-0.5 border-b border-line py-3 sm:odd:pe-4 sm:even:ps-4">
                 <dt className="kicker">{t(`facts.${key}`)}</dt>
-                <dd className="text-[0.9375rem] text-fg">{t(`facts.${key}Value`)}</dd>
+                <dd className="text-[0.9375rem] text-fg">{value}</dd>
               </div>
             ))}
           </dl>

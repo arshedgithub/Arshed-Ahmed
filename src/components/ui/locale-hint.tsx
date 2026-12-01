@@ -11,24 +11,31 @@ import { currentHash, equivalentPath } from "./language-switcher";
 const DISMISSED_KEY = "locale-hint-dismissed";
 const subscribeToNothing = () => () => {};
 
-function savedLocale(): Locale | null {
+/**
+ * The language to suggest, if any. Two signals, in order:
+ * 1. A language the visitor explicitly chose with the switcher (saved in localStorage).
+ * 2. With no saved choice: an Arabic browser language (navigator.language "ar…"), which only ever suggests /ar.
+ * Dismissing the hint hides it for good on this browser. Nobody is redirected either way.
+ */
+function suggestedLocale(): Locale | null {
   try {
-    if (sessionStorage.getItem(DISMISSED_KEY)) return null;
-    const s = localStorage.getItem(LOCALE_STORAGE_KEY);
-    return s === "en" || s === "ar" ? s : null;
+    if (localStorage.getItem(DISMISSED_KEY)) return null;
+    const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (saved === "en" || saved === "ar") return saved;
+    return navigator.language?.toLowerCase().startsWith("ar") ? "ar" : null;
   } catch {
     return null;
   }
 }
 
 /**
- * Remembers the language a visitor picked with the switcher, without redirecting anyone: when a shared link opens
- * the other language, a small toast offers the equivalent page in the saved one. Fixed position, so it never
+ * Suggests the other language without redirecting anyone (see suggestedLocale): a small dismissible bar offers
+ * the equivalent page and section. Fixed position, so it never
  * shifts layout; rendered only in the browser, so it is not in the prerendered HTML.
  */
 export function LocaleHint({ locale, copy }: { locale: Locale; copy: Record<Locale, Messages["localeHint"]> }) {
   const path = equivalentPath(usePathname());
-  const saved = useSyncExternalStore(subscribeToNothing, savedLocale, () => null);
+  const saved = useSyncExternalStore(subscribeToNothing, suggestedLocale, () => null);
   const [dismissed, setDismissed] = useState(false);
 
   if (!saved || saved === locale || dismissed) return null;
@@ -36,7 +43,7 @@ export function LocaleHint({ locale, copy }: { locale: Locale; copy: Record<Loca
 
   function dismiss() {
     try {
-      sessionStorage.setItem(DISMISSED_KEY, "1");
+      localStorage.setItem(DISMISSED_KEY, "1");
     } catch {}
     setDismissed(true);
   }

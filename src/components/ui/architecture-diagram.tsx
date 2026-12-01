@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import type { Architecture } from "@/lib/content";
 
 const W = 360;
@@ -17,7 +17,6 @@ type Box = { x: number; y: number; w: number };
  * The 360-unit width matches a phone screen so text stays legible without zooming.
  */
 export function ArchitectureDiagram({ id, title, architecture }: { id: string; title: string; architecture: Architecture }) {
-  const t = useTranslations("caseStudy");
   const rtl = useLocale() === "ar";
   const boxes = new Map<string, Box>();
   architecture.rows.forEach((row, r) => {
@@ -28,13 +27,8 @@ export function ArchitectureDiagram({ id, title, architecture }: { id: string; t
     });
   });
   const height = architecture.rows.length * ROW_H - ROW_GAP + PAD;
-  const titleOf = new Map(architecture.rows.flatMap((r) => r.nodes.map((n) => [n.id, n.title] as const)));
-  // One grammatical sentence per locale: "Connections: A to B; C to D." / "الاتصالات: من A إلى B؛ من C إلى D."
-  const desc = t("architectureEdges", {
-    list: architecture.edges
-      .map(([a, b]) => t("architectureEdge", { from: titleOf.get(a) ?? a, to: titleOf.get(b) ?? b }))
-      .join(rtl ? "؛ " : "; "),
-  });
+  // Written as full sentences per locale in the message files, not assembled from fragments.
+  const desc = architecture.alt;
   const marker = `arrow-${id}`;
 
   return (

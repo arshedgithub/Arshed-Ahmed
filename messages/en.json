@@ -12,7 +12,7 @@
     "jobTitle": "Full-Stack Software Engineer",
     "positioning": "Full-stack engineer who builds and ships SaaS, secure payment systems and AI-powered products.",
     "status": "Available immediately · Abu Dhabi, UAE",
-    "locationLine": "Based in Abu Dhabi · open to roles across the UAE",
+    "locationLine": "{location} · open to roles across the UAE",
     "skipToContent": "Skip to content",
     "logoHome": "{name}, home",
     "toggleThemeLabel": "Switch between light and dark theme",
@@ -63,7 +63,7 @@
     "proofLabel": "Proven delivery",
     "proof": "Built secure Stripe billing at Softsora (subscriptions, proration, webhooks, refunds) supporting 200+ transactions across 10+ products.",
     "factsAria": "Availability",
-    "openTo": "Open to opportunities across the UAE",
+    "openTo": "Open to full-time or contract roles across the UAE",
     "viewWork": "Explore my work",
     "contactAria": "Contact links"
   },
@@ -72,18 +72,19 @@
     "transactions": "Stripe transactions processed across 10+ products",
     "live": "POS/ERP I built alone, live with real users",
     "mentored": "Final-year projects mentored through code review",
-    "since": "Building software since my first internship"
+    "years": "Years building software, 2 of them full-time at Softsora"
   },
   "work": {
     "kicker": "Selected work",
     "title": "Four products, and where each one stands",
-    "description": "Two of my own and two built at Softsora. Green means live with real users; amber means still in development.",
+    "description": "Two of my own and two built at Softsora. Green means live with real users; amber means not launched yet.",
     "readCaseStudy": "Read case study",
     "linkLabels": {
       "live": "Visit live product",
       "demo": "Watch demo",
       "staging": "Try demo (staging)",
-      "github": "View code"
+      "github": "View code",
+      "preview": "Preview (pre-launch)"
     },
     "builtAt": "Built at {company}",
     "ownProduct": "My own product",
@@ -97,16 +98,18 @@
     "dev": "In development",
     "devDate": "In development · launching {date}",
     "client": "Company project",
-    "prototype": "Prototype"
+    "prototype": "Prototype",
+    "soon": "Coming soon",
+    "soonDate": "Coming soon · {date}"
   },
   "projects": {
     "slmarket": {
       "title": "SLMarket",
       "titleAccent": "Flow and Marketplace",
-      "subtitle": "A real-time POS/ERP, live, and a multilingual marketplace in development",
-      "summary": "My own product, built alone. SLMarket Flow is a real-time point-of-sale system with ERP features, live with real users. The slmarket.lk marketplace, for buyers and sellers across Sri Lanka, is in development.",
+      "subtitle": "A real-time POS/ERP, live, and a multilingual marketplace coming soon",
+      "summary": "My own product, built alone. SLMarket Flow is a real-time point-of-sale system with ERP features, live with real users. The slmarket.lk marketplace, for buyers and sellers across Sri Lanka, is coming soon; a pre-launch preview is online.",
       "seoTitle": "SLMarket: a Live POS/ERP and a Marketplace, Built Solo",
-      "seoDescription": "How Arshed Ahmed built SLMarket alone: SLMarket Flow, a real-time Laravel POS/ERP that is live with real users, and a Next.js marketplace in development.",
+      "seoDescription": "How Arshed Ahmed built SLMarket alone: SLMarket Flow, a real-time Laravel POS/ERP live with real users, and a Next.js marketplace that is coming soon.",
       "outcome": "Designed, built and shipped Flow alone; it runs live for real users.",
       "metric": "TODO_METRIC (e.g. shops or daily sales running on Flow)",
       "tag": "Retail · POS/ERP",
@@ -122,7 +125,8 @@
         "cache": "Redis caching"
       },
       "links": {
-        "flow": "flow.slmarket.lk"
+        "flow": "flow.slmarket.lk",
+        "marketplace": "slmarket.lk"
       },
       "coverAlt": "SLMarket Flow point-of-sale screen",
       "screenshotAlts": {
@@ -220,7 +224,8 @@
             "title": "Vercel",
             "sub": "GitHub Actions"
           }
-        }
+        },
+        "alt": "SLMarket architecture. Shop staff and sellers use SLMarket Flow, a Laravel, Vue and Inertia app that stores point-of-sale data in MySQL and is deployed on cPanel. Sellers and buyers use the marketplace, a Next.js and TypeScript app that uses PostgreSQL through Prisma, Redis for caching and Cloudinary for media, and is deployed on Vercel. Both release through GitHub Actions."
       }
     },
     "ai-business-support-saas": {
@@ -229,7 +234,7 @@
       "subtitle": "The Stripe payments layer and a real-time payments dashboard",
       "summary": "A production SaaS of AI chatbots that guide businesses on grants and funding, built at Softsora. I owned the Stripe payments layer end to end and built a real-time payments dashboard for the team.",
       "seoTitle": "Stripe Payments for an AI Business SaaS",
-      "seoDescription": "Arshed Ahmed owned the Stripe payments layer of a production AI SaaS that guides businesses on grants and funding, and built its real-time payments dashboard.",
+      "seoDescription": "Arshed Ahmed owned the Stripe payments layer of a production AI SaaS that guides businesses on grants and funding, plus its real-time payments dashboard.",
       "outcome": "Owned the Stripe payments layer end to end, plus a real-time payments dashboard.",
       "metric": "Part of the Stripe billing that processed 200+ transactions across 10+ Softsora products.",
       "tag": "SaaS · Payments",
@@ -322,7 +327,8 @@
             "title": "Database",
             "sub": "Payment records"
           }
-        }
+        },
+        "alt": "AI Business Support SaaS architecture. Businesses and the internal team use a Next.js app that calls an Express.js API. The API runs the AI chatbot workflows, handles billing and webhooks with Stripe, and stores payment records in a database."
       }
     },
     "ai-cv-builder": {
@@ -413,7 +419,8 @@
             "title": "PostgreSQL",
             "sub": "Prisma"
           }
-        }
+        },
+        "alt": "AI CV Builder architecture. Candidates use a Next.js app that calls a Groq-hosted language model for CVs and feedback, Whisper for speech-to-text, and PostgreSQL through Prisma for data."
       }
     },
     "whatsapp-ai-order-bot": {
@@ -501,7 +508,8 @@
             "title": "LLM API",
             "sub": "Intent and replies"
           }
-        }
+        },
+        "alt": "WhatsApp AI Order Bot architecture. Customers send messages on WhatsApp. Twilio forwards each message to a Python webhook service, which uses a language model API to understand it and write the reply."
       }
     }
   },
@@ -531,8 +539,6 @@
     "nextProject": "Next project",
     "stackAria": "{label} stack",
     "architectureTitle": "{title} system architecture",
-    "architectureEdges": "Connections: {list}.",
-    "architectureEdge": "{from} to {to}",
     "noPublicLink": "This project has no public link. I'm happy to walk through it in an interview.",
     "opensNewTab": " (opens in a new tab)",
     "ogImageAlt": "{title} case study by {name}: {subtitle}",
@@ -633,7 +639,8 @@
     "githubCta": "View GitHub profile",
     "repos": {},
     "references": "References",
-    "referenceItems": {}
+    "referenceItems": {},
+    "attested": "Degree certificates attested"
   },
   "teaching": {
     "kicker": "Mentoring",
@@ -660,16 +667,14 @@
     "paragraph3": "I use Claude Code, GitHub Copilot and Cursor for speed. I own the architecture and review every change myself.",
     "factsAria": "Quick facts",
     "facts": {
-      "based": "Based in",
+      "based": "Location",
       "basedValue": "Abu Dhabi, UAE · open across the UAE",
       "visa": "Visa",
-      "visaValue": "UAE visit visa",
       "notice": "Notice period",
-      "noticeValue": "Immediate",
       "nationality": "Nationality",
       "nationalityValue": "Sri Lankan",
       "languages": "Languages",
-      "languagesValue": "English (professional), Sinhala and Tamil (native), Arabic (basic)"
+      "languagesValue": "English (professional), Sinhala and Tamil (native), Arabic (reading and writing fluent, speaking basic)"
     },
     "degrees": {
       "bit": {
@@ -690,12 +695,10 @@
   "contact": {
     "kicker": "Contact",
     "title": "Hiring for a full‑stack role? Let's talk.",
-    "description": "Email or WhatsApp reaches me fastest. I can start immediately.",
+    "description": "WhatsApp or email reaches me fastest. I can start immediately.",
     "factsAria": "Availability details",
     "notice": "Notice period",
-    "noticeValue": "Immediate",
     "visa": "Visa status",
-    "visaValue": "UAE visit visa",
     "location": "Location",
     "locationValue": "Abu Dhabi · open across the UAE",
     "reply": "Reply time",
@@ -723,12 +726,14 @@
         "messageMin": "Add a few more details (at least 10 characters).",
         "messageMax": "Keep your message under 2,000 characters."
       }
-    }
+    },
+    "whatsappCta": "Message me on WhatsApp",
+    "whatsappMessage": "Hi Arshed, I found your portfolio and would like to talk about a role."
   },
   "closing": {
     "proof": "Stripe billing behind 200+ transactions. A POS/ERP I built alone, live with real users.",
     "cta": "Available now in the UAE. The CV has the details.",
-    "email": "Email me"
+    "whatsapp": "Message on WhatsApp"
   },
   "footer": {
     "rights": "© {year} {name}"
@@ -739,5 +744,41 @@
     "description": "The link may be out of date. The projects, CV and contact details are all on the home page.",
     "goHome": "Go to the home page",
     "viewProjects": "Explore my work"
+  },
+  "services": {
+    "kicker": "Work with me",
+    "title": "Need something built? I take on focused projects.",
+    "description": "Three kinds of work I have already shipped in production and can build for you. Scope and timeline are agreed per project.",
+    "cta": "Discuss a project on WhatsApp",
+    "whatsappMessage": "Hi Arshed, I found your portfolio and would like to discuss a project.",
+    "items": {
+      "mvp": {
+        "title": "SaaS MVP",
+        "body": "From idea to a working first version you can put in front of users: data model, sign-in and roles, the core screens, and automated releases from day one.",
+        "points": [
+          "Next.js and TypeScript front end",
+          "Node.js or Laravel API on PostgreSQL or MySQL",
+          "Deployed with CI/CD"
+        ]
+      },
+      "billing": {
+        "title": "Stripe billing integration",
+        "body": "Subscriptions, one-time payments, plan changes, refunds and webhooks wired into your product, with tests around the money.",
+        "points": [
+          "Checkout and billing flows",
+          "Webhook-driven payment status",
+          "A payments view for your team"
+        ]
+      },
+      "whatsapp": {
+        "title": "WhatsApp AI bot",
+        "body": "A WhatsApp assistant that answers customers and takes orders in plain language, connected through the Twilio WhatsApp API.",
+        "points": [
+          "Free-text messages understood by an LLM",
+          "Your products, FAQs and order flow",
+          "Escalation to a person when needed"
+        ]
+      }
+    }
   }
 }

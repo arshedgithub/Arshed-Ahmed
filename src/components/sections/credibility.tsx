@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award, GraduationCap, Quote } from "lucide-react";
+import { ArrowUpRight, Award, BadgeCheck, GraduationCap, Quote } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { buttonClasses } from "@/components/ui/button";
@@ -39,6 +39,10 @@ export function Credibility() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 flex items-center gap-2 border-t border-line pt-4 text-sm text-fg-2">
+            <BadgeCheck size={16} aria-hidden="true" className="shrink-0 text-live" />
+            {t("attested")}
+          </p>
         </section>
 
         <section aria-labelledby="certs-title" className="card p-5 md:p-6">

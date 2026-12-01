@@ -46,6 +46,7 @@ export function Known({ value, children }: { value: string; children?: (v: strin
 const statusStyles = {
   live: "text-live bg-live-soft",
   dev: "text-dev bg-dev-soft",
+  soon: "text-dev bg-dev-soft",
   client: "text-neutral bg-neutral-soft",
   prototype: "text-neutral bg-neutral-soft",
 } as const;
@@ -60,8 +61,8 @@ export function StatusPill({ status }: { status: ProjectStatus }) {
   if (status.kind === "TODO_STATUS") return <TodoMark>TODO_STATUS</TodoMark>;
   // Launch date as "YYYY-MM" in site.ts, shown as "Mar 2027" / "مارس 2027".
   const kindLabel =
-    status.kind === "dev" && status.date && !isTodo(status.date)
-      ? t("devDate", { date: formatMonth(status.date, locale) })
+    (status.kind === "dev" || status.kind === "soon") && status.date && !isTodo(status.date)
+      ? t(status.kind === "dev" ? "devDate" : "soonDate", { date: formatMonth(status.date, locale) })
       : t(status.kind);
   return (
     <span
@@ -83,7 +84,7 @@ export function StatusPill({ status }: { status: ProjectStatus }) {
         )}
         <span className={status.kind === "live" ? "font-semibold" : undefined}>{kindLabel}</span>
       </span>
-      {status.kind === "dev" && status.date && isTodo(status.date) && <TodoMark>{status.date}</TodoMark>}
+      {(status.kind === "dev" || status.kind === "soon") && status.date && isTodo(status.date) && <TodoMark>{status.date}</TodoMark>}
     </span>
   );
 }

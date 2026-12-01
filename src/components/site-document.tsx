@@ -7,12 +7,12 @@ import { LocaleHint } from "@/components/ui/locale-hint";
 import { SiteHeader } from "@/components/ui/site-header";
 import { catalog } from "@/i18n/messages";
 import { localeDirection, type Locale } from "@/i18n/routing";
-import { THEME_COLORS, THEME_DEFAULT } from "@/lib/site";
+import { THEME_COLORS } from "@/lib/site";
 
-// The page defaults to dark whatever the OS says, so the browser chrome starts dark too; ThemeScript corrects it
-// before first paint when the visitor saved light.
+// One theme-color per colour scheme. Once the head is parsed, ThemeScript points both at the theme actually in
+// use (dark by default, or the visitor's saved choice), so the browser chrome always matches the page.
 export const siteViewport: Viewport = {
-  themeColor: THEME_DEFAULT === "dark" ? THEME_COLORS.dark : [
+  themeColor: [
     { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
     { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
   ],

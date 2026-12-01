@@ -1,14 +1,17 @@
-import { Download, Mail } from "lucide-react";
+import { Download } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { WhatsAppIcon } from "@/components/ui/brand-icons";
 import { ButtonLink } from "@/components/ui/button";
+import { catalog } from "@/i18n/messages";
+import type { Locale } from "@/i18n/routing";
 import { cvFor } from "@/lib/cv";
-import { contactEmail } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 
 /** Peak-end: the page closes on its strongest proof and one clear action, right above the footer. */
 export function Closing() {
   const t = useTranslations("closing");
   const common = useTranslations("common");
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const cv = cvFor(locale);
   return (
     <section aria-labelledby="closing-title" className="border-t border-line bg-surface">
@@ -24,9 +27,9 @@ export function Closing() {
             <Download size={16} aria-hidden="true" />
             {cv.lang === locale ? common("downloadCv") : common("downloadCvEnglish")}
           </ButtonLink>
-          <ButtonLink href={`mailto:${contactEmail}`} variant="secondary">
-            <Mail size={16} aria-hidden="true" />
-            {t("email")}
+          <ButtonLink href={whatsappLink(catalog(locale).contact.whatsappMessage)} variant="secondary" external>
+            <WhatsAppIcon size={16} />
+            {t("whatsapp")}
           </ButtonLink>
         </div>
       </div>
